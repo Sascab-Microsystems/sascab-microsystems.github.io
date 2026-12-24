@@ -2,7 +2,7 @@
 // layout viewer page. Every figure comes from data/products.json (imported from the catalog).
 import { L, href, site } from '../lib/data.mjs';
 import { esc, tidy, page } from '../lib/html.mjs';
-import { status, caution, figures, dl, ul, n, PDK, fabricating } from '../lib/chips.mjs';
+import { status, caution, figures, dl, ul, n, PDK, fabricating, unitPrice } from '../lib/chips.mjs';
 
 const CH = (lang) => [
   ['overview', L(lang, 'Overview', 'Resumen')],
@@ -102,6 +102,7 @@ function evaluate(lang, p) {
   <div class="chapter__in two">
     <div><h2 id="c-ev">${L(lang, 'Evaluate and buy', 'Evaluar y comprar')}</h2>
       <p>${L(lang, 'Pricing depends on volume, package and process. Tell us the quantity and we reply with prices, lead times and volume options.', 'El precio depende del volumen, el encapsulado y el proceso. Dinos la cantidad y te respondemos con precios, tiempos de entrega y opciones de volumen.')}</p>
+      ${unitPrice(lang, p) ? `<p class="note note--care">${unitPrice(lang, p)}</p>` : ''}
       <div class="actions"><a class="btn" href="${href(lang, 'quote')}?product=${p.id}">${L(lang, 'Request a quote', 'Solicitar cotización')}</a><a class="btn btn--quiet" href="${href(lang, 'demo')}?product=${p.id}">${L(lang, 'Request a demo kit', 'Solicitar kit demo')}</a></div>
       ${vers}</div>
     <div><h3>${L(lang, 'Limits to know', 'Límites a considerar')}</h3>${ul(p.limitations)}

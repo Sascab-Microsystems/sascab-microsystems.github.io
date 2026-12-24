@@ -8,13 +8,35 @@
   "linkedin": "",
   "stripe": {
     "feasibilityStudyLink": "",
-    "feasibilityStudyPriceMXN": null,
-    "feasibilityStudyPriceUSD": null
+    "feasibilityStudyPriceMXN": 103916,
+    "feasibilityStudyPriceUSD": 5220
   },
   "hubspot": {
     "portalId": "",
-    "forms": { "quote": "", "demo": "", "contact": "", "guide": "", "linkedin": "", "call": "" }
+    "forms": {
+      "quote": "",
+      "demo": "",
+      "contact": "",
+      "guide": "",
+      "linkedin": "",
+      "call": ""
+    }
   },
-  "analytics": { "plausibleDomain": "" },
-  "_todo": "Julio fills these before launch: whatsapp (digits only, e.g. 525627668073), meetingsUrl (HubSpot meetings or Google Calendar booking page), linkedin (company page URL), stripe.feasibilityStudyLink (Stripe Payment Link), hubspot.portalId and the form GUIDs. Empty values keep the related button in its honest 'not connected yet' state."
+  "analytics": {
+    "plausibleDomain": ""
+  },
+  "_todo": "Julio fills these before launch: whatsapp (digits only, e.g. 525627668073), meetingsUrl (HubSpot meetings or Google Calendar booking page), linkedin (company page URL), stripe.feasibilityStudyLink (Stripe Payment Link), hubspot.portalId and the form GUIDs. Empty values keep the related button in its honest 'not connected yet' state.",
+  "pricing": {
+    "_note": "Approved by Julio 2026-12-24. All prices include 16% IVA. Net figures and sources: side-session notes website-pricing-research.md (Banxico FIX 19.9072 MXN/USD, 2026-12-23).",
+    "ivaRate": 0.16,
+    "engineeringWeekUSD": 2320,
+    "engineeringMonthUSD": 8120,
+    "unitFrom1kUSD": {
+      "SC-A01": 22.04,
+      "SC-H07": 17.4,
+      "SC-H06": 16.24,
+      "SC-A07": 16.24,
+      "SC-A09": 16.24
+    }
+  }
 }

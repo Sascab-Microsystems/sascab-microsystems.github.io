@@ -98,6 +98,10 @@ def export(chip_id: str, gds_path: pathlib.Path, tex_px: int) -> dict:
     lib = gdstk.read_gds(str(gds_path))
     top = lib.top_level()[0]
     (bx0, by0), (bx1, by1) = top.bounding_box()
+    # Third-party silicon art (logo cells) stays on the chip but is left out of the site renders.
+    for ref in [r for r in top.references if "logo" in getattr(r.cell, "name", "").lower()]:
+        print(f"{chip_id}: leaving out {ref.cell.name}")
+        top.remove(ref)
     polys = top.get_polygons()
     keys = {(p.layer, p.datatype) for p in polys}
     if (68, 20) in keys:

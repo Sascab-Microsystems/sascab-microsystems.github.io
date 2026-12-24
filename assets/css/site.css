@@ -494,3 +494,4 @@ html:not(.js) .showroom__bar { display: none; }
   .showroom__bar { flex-wrap: wrap; }
   .dots { order: -1; width: 100%; justify-content: center; }
 }
+.offer__price b small { display: block; margin-top: var(--space-xs); font: 400 var(--text-sm)/1.2 var(--font-body); letter-spacing: 0; color: var(--color-ink-2); }

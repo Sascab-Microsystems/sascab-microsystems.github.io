@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Why the radio, not the sensor, sets battery life | Sascab Microsystems</title>
-<meta name="description" content="In a connected cardiac monitor, almost nobody optimises the part that actually burns the power.">
+<meta name="description" content="In a connected cardiac monitor, almost nobody optimizes the part that actually burns the power.">
 <link rel="canonical" href="https://sascabmicro.com/notes/radio-power-sets-battery-life/">
 <link rel="alternate" hreflang="en" href="https://sascabmicro.com/notes/radio-power-sets-battery-life/">
 <link rel="alternate" hreflang="es" href="https://sascabmicro.com/es/notes/radio-power-sets-battery-life/">
 <link rel="alternate" hreflang="x-default" href="https://sascabmicro.com/notes/radio-power-sets-battery-life/">
-<meta property="og:type" content="website"><meta property="og:title" content="Why the radio, not the sensor, sets battery life | Sascab Microsystems"><meta property="og:description" content="In a connected cardiac monitor, almost nobody optimises the part that actually burns the power."><meta property="og:url" content="https://sascabmicro.com/notes/radio-power-sets-battery-life/"><meta property="og:image" content="https://sascabmicro.com/assets/img/og.jpg">
+<meta property="og:type" content="website"><meta property="og:title" content="Why the radio, not the sensor, sets battery life | Sascab Microsystems"><meta property="og:description" content="In a connected cardiac monitor, almost nobody optimizes the part that actually burns the power."><meta property="og:url" content="https://sascabmicro.com/notes/radio-power-sets-battery-life/"><meta property="og:image" content="https://sascabmicro.com/assets/img/og.jpg">
 <meta name="theme-color" content="#16191A">
 <link rel="icon" href="/assets/img/emblem.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -76,13 +76,13 @@
 <main id="main">
 <article class="section article"><div class="container prose">
   <p class="mono">March 2026</p>
-  <h1>Why the radio, not the sensor, sets battery life</h1><p class="lead">In a connected cardiac monitor, almost nobody optimises the part that actually burns the power.</p>
-  <p>When a team designs a wearable cardiac monitor, the power conversation almost always starts at the analogue front end. That is understandable: it is the delicate part, it determines signal quality, and it gets the most attention on the datasheet.</p>
+  <h1>Why the radio, not the sensor, sets battery life</h1><p class="lead">In a connected cardiac monitor, almost nobody optimizes the part that actually burns the power.</p>
+  <p>When a team designs a wearable cardiac monitor, the power conversation almost always starts at the analog front end. That is understandable: it is the delicate part, it determines signal quality, and it gets the most attention on the datasheet.</p>
 <p>But the power budget is rarely decided there.</p>
 <h2>Where the energy goes</h2>
-<p>In a device that transmits, consumption tends to break down by order of magnitude like this: the analogue front end and converter operate in microwatts or a few milliwatts; the processor, in intermittent active mode, somewhat above that; and the radio transceiver, when it turns on, draws tens of milliamps.</p>
-<p>The difference is not only in instantaneous current but in the product of current and time. Every transmit window means powering up the radio, synchronising, transmitting and waiting for acknowledgement. The larger the payload, the more windows are needed and the longer the radio stays on.</p>
-<p>The practical consequence: halving the bytes that leave the device has an effect on battery life that no front-end optimisation can match.</p>
+<p>In a device that transmits, consumption tends to break down by order of magnitude like this: the analog front end and converter operate in microwatts or a few milliwatts; the processor, in intermittent active mode, somewhat above that; and the radio transceiver, when it turns on, draws tens of milliamps.</p>
+<p>The difference is not only in instantaneous current but in the product of current and time. Every transmit window means powering up the radio, synchronizing, transmitting and waiting for acknowledgement. The larger the payload, the more windows are needed and the longer the radio stays on.</p>
+<p>The practical consequence: halving the bytes that leave the device has an effect on battery life that no front-end optimization can match.</p>
 <h2>Why doing it in firmware is not enough</h2>
 <p>The obvious objection is that compression can already be done in software, on the microcontroller that is already there. And that is true, up to a point.</p>
 <ul class="ticks"><li>The MCU has to wake up to compress, and waking it costs energy.</li><li>The energy cost of compression becomes dependent on whatever else the processor is running, which makes the budget hard to bound.</li><li>CPU time spent compressing is time not available for arrhythmia detection, link management or the rest of the application.</li></ul>

@@ -58,7 +58,7 @@ function hero(lang) {
 
 function services(lang) {
   const items = [
-    [L(lang, 'RTL design and verification', 'Diseño RTL y verificación'), L(lang, 'Verilog from your specification, proven with cocotb simulation and formal proofs.', 'Verilog desde tu especificación, probado con simulación cocotb y pruebas formales.'), L(lang, 'RTL, testbenches, coverage and proof reports', 'RTL, testbenches, cobertura y reportes de pruebas')],
+    [L(lang, 'RTL design and verification', 'Diseño RTL y verificación'), L(lang, 'Verilog from your specification, proven with cocotb simulation and formal proofs.', 'Verilog desde tu especificación, probado con simulación cocotb y pruebas formales.'), L(lang, `From US$${n(site.pricing.engineeringWeekUSD)} per engineer-week or US$${n(site.pricing.engineeringMonthUSD)} per engineer-month, IVA included`, `Desde US$${n(site.pricing.engineeringWeekUSD)} por semana-ingeniero o US$${n(site.pricing.engineeringMonthUSD)} por mes-ingeniero, IVA incluido`)],
     [L(lang, 'RTL to GDS and tapeout', 'RTL a GDS y tapeout'), L(lang, 'Synthesis, layout and multi-corner sign-off, ready for a shuttle or a foundry run.', 'Síntesis, layout y sign-off multi-esquina, listo para un shuttle o una corrida en fundidora.'), 'SKY130 · GF180MCU · IHP SG13G2'],
     [L(lang, 'Chip design training', 'Capacitación en diseño de chips'), L(lang, 'Hands-on courses for teams starting their first ASIC, taught on the flow we use.', 'Cursos prácticos para equipos que empiezan su primer ASIC, sobre el flujo que usamos.'), L(lang, 'Open-source flow, your own design as the exercise', 'Flujo open source, tu propio diseño como ejercicio')],
   ];
@@ -208,7 +208,7 @@ function call(lang) {
 function study(lang) {
   const s = site.stripe;
   const price = s.feasibilityStudyPriceUSD
-    ? `US$${n(s.feasibilityStudyPriceUSD)}`
+    ? `US$${n(s.feasibilityStudyPriceUSD)} <small>${L(lang, 'IVA included', 'IVA incluido')}</small>`
     : `<span class="fill" data-fill="price">${L(lang, 'Price to be confirmed', 'Precio por confirmar')}</span>`;
   const pay = s.feasibilityStudyLink
     ? `<a class="btn" href="${esc(s.feasibilityStudyLink)}" rel="noopener">${L(lang, 'Pay and book the study', 'Paga y agenda el estudio')}</a>`
@@ -224,7 +224,7 @@ function study(lang) {
     <div class="offer__price">
       <h2 id="study-title">${L(lang, 'Feasibility study, one to two weeks', 'Estudio de factibilidad, una a dos semanas')}</h2>
       <b>${price}</b>
-      <p class="note">${L(lang, 'Fixed price, paid by card through Stripe. Mexican invoice (CFDI) on request. Fully credited against the project if you continue.', 'Precio fijo, pago con tarjeta por Stripe. Factura (CFDI) a solicitud. Se acredita completo al proyecto si continúas.')}</p>
+      <p class="note">${L(lang, `Fixed price, 16% IVA included (about MXN ${n(s.feasibilityStudyPriceMXN)}). Paid by card through Stripe. Mexican invoice (CFDI) on request. Fully credited against the project if you continue.`, `Precio fijo con 16% de IVA incluido (unos MXN ${n(s.feasibilityStudyPriceMXN)}). Pago con tarjeta por Stripe. Factura (CFDI) a solicitud. Se acredita completo al proyecto si continúas.`)}</p>
       <div class="actions">${pay}</div>
     </div>
     <ol class="offer__list">${items.map(([b, s]) => `<li><div><b>${b}</b><span>${s}</span></div></li>`).join('')}</ol>

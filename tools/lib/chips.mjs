@@ -1,5 +1,5 @@
 // Shared chip helpers: honest status lines, key figures and the PDK names.
-import { L } from './data.mjs';
+import { L, site } from './data.mjs';
 import { esc, tidy } from './html.mjs';
 
 export const n = (x) => Number(x).toLocaleString('en-US');
@@ -47,3 +47,11 @@ export function figures(lang, p) {
 export const dl = (rows, cls = 'facts') => `<dl class="${cls}">${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd class="mono">${tidy(v)}</dd></div>`).join('')}</dl>`;
 
 export const ul = (items, cls = 'ticks') => items?.length ? `<ul class="${cls}">${items.map((x) => `<li>${tidy(x)}</li>`).join('')}</ul>` : '';
+
+// Indicative unit price at 1,000 units, IVA included, only where Julio approved one.
+export function unitPrice(lang, p) {
+  const v = site.pricing?.unitFrom1kUSD?.[p.id];
+  if (!v) return '';
+  const usd = v.toFixed(2);
+  return L(lang, `Indicative price from US$${usd} per unit at 1,000 units, 16% IVA included. Pre-production price; the final price comes in a written quote.`, `Precio indicativo desde US$${usd} por unidad en 1,000 unidades, con 16% de IVA incluido. Precio de preproducción; el precio final llega en una cotización por escrito.`);
+}

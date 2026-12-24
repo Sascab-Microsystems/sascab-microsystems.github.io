@@ -5,11 +5,11 @@
   "old": "post-radio-power",
   "en": {
    "title": "Why the radio, not the sensor, sets battery life",
-   "lede": "In a connected cardiac monitor, almost nobody optimises the part that actually burns the power.",
+   "lede": "In a connected cardiac monitor, almost nobody optimizes the part that actually burns the power.",
    "body": [
     {
      "t": "p",
-     "x": "When a team designs a wearable cardiac monitor, the power conversation almost always starts at the analogue front end. That is understandable: it is the delicate part, it determines signal quality, and it gets the most attention on the datasheet."
+     "x": "When a team designs a wearable cardiac monitor, the power conversation almost always starts at the analog front end. That is understandable: it is the delicate part, it determines signal quality, and it gets the most attention on the datasheet."
     },
     {
      "t": "p",
@@ -21,15 +21,15 @@
     },
     {
      "t": "p",
-     "x": "In a device that transmits, consumption tends to break down by order of magnitude like this: the analogue front end and converter operate in microwatts or a few milliwatts; the processor, in intermittent active mode, somewhat above that; and the radio transceiver, when it turns on, draws tens of milliamps."
+     "x": "In a device that transmits, consumption tends to break down by order of magnitude like this: the analog front end and converter operate in microwatts or a few milliwatts; the processor, in intermittent active mode, somewhat above that; and the radio transceiver, when it turns on, draws tens of milliamps."
     },
     {
      "t": "p",
-     "x": "The difference is not only in instantaneous current but in the product of current and time. Every transmit window means powering up the radio, synchronising, transmitting and waiting for acknowledgement. The larger the payload, the more windows are needed and the longer the radio stays on."
+     "x": "The difference is not only in instantaneous current but in the product of current and time. Every transmit window means powering up the radio, synchronizing, transmitting and waiting for acknowledgement. The larger the payload, the more windows are needed and the longer the radio stays on."
     },
     {
      "t": "p",
-     "x": "The practical consequence: halving the bytes that leave the device has an effect on battery life that no front-end optimisation can match."
+     "x": "The practical consequence: halving the bytes that leave the device has an effect on battery life that no front-end optimization can match."
     },
     {
      "t": "h2",
@@ -357,7 +357,7 @@
    "body": [
     {
      "t": "p",
-     "x": "If you buy silicon, sooner or later you care about how your supplier is organised. The industry’s three models are not equivalent from a risk point of view."
+     "x": "If you buy silicon, sooner or later you care about how your supplier is organized. The industry’s three models are not equivalent from a risk point of view."
     },
     {
      "t": "h2",
@@ -404,13 +404,13 @@
      "items": [
       "Is the design portable across processes, or tied to one specific foundry?",
       "What exactly do I receive: RTL, a model, documentation, verification vectors?",
-      "What happens to my licence if the company disappears? Is there source code escrow?",
+      "What happens to my license if the company disappears? Is there source code escrow?",
       "How much of the design can I inspect before committing?"
      ]
     },
     {
      "t": "p",
-     "x": "The fourth separates suppliers fastest. A core published under an open licence answers it without a non-disclosure agreement, and incidentally reduces exposure on the other three: if you can read the algorithm, your dependency on the supplier is smaller than it would be with a black box."
+     "x": "The fourth separates suppliers fastest. A core published under an open license answers it without a non-disclosure agreement, and incidentally reduces exposure on the other three: if you can read the algorithm, your dependency on the supplier is smaller than it would be with a black box."
     },
     {
      "t": "h2",
@@ -422,7 +422,7 @@
     },
     {
      "t": "p",
-     "x": "But there is a second, less obvious reason. With no plant to fill, there is no pressure to sell volume in order to amortise idle capacity. We can afford to tell a customer that our block is not right for their case — and sometimes that is the correct answer."
+     "x": "But there is a second, less obvious reason. With no plant to fill, there is no pressure to sell volume in order to amortize idle capacity. We can afford to tell a customer that our block is not right for their case — and sometimes that is the correct answer."
     }
    ]
   },

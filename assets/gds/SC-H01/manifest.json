@@ -8,7 +8,7 @@
   325.36
  ],
  "grid_nm": 6,
- "bytes": 1989380,
+ "bytes": 1987227,
  "encoding": "leb128-delta-v1",
  "layers": [
   {
@@ -181,11 +181,11 @@
    "color": "#DCC690",
    "z": 10,
    "kind": "metal",
-   "rects": 63,
-   "polys": 60,
+   "rects": 57,
+   "polys": 32,
    "rectOffset": 1986025,
-   "polyOffset": 1986490,
-   "end": 1989380
+   "polyOffset": 1986450,
+   "end": 1987227
   }
  ]
 }
