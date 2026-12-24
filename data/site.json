@@ -3,24 +3,25 @@
   "origin": "https://sascabmicro.com",
   "email": "contacto@sascabmicro.com",
   "phone": "+52 56 2766 8073",
-  "whatsapp": "",
-  "meetingsUrl": "",
-  "linkedin": "",
+  "whatsapp": "525627668073",
+  "meetingsUrl": "https://meetings.hubspot.com/julio-azuara",
+  "linkedin": "https://www.linkedin.com/company/sascab-microsystems/",
   "stripe": {
     "feasibilityStudyLink": "",
     "feasibilityStudyPriceMXN": 103916,
     "feasibilityStudyPriceUSD": 5220
   },
   "hubspot": {
-    "portalId": "",
+    "portalId": "52499878",
     "forms": {
-      "quote": "",
-      "demo": "",
-      "contact": "",
-      "guide": "",
-      "linkedin": "",
-      "call": ""
-    }
+      "quote": "85f76f0a-369d-4ac7-9e09-973f58870083",
+      "demo": "85f76f0a-369d-4ac7-9e09-973f58870083",
+      "contact": "85f76f0a-369d-4ac7-9e09-973f58870083",
+      "guide": "85f76f0a-369d-4ac7-9e09-973f58870083",
+      "linkedin": "85f76f0a-369d-4ac7-9e09-973f58870083",
+      "call": "85f76f0a-369d-4ac7-9e09-973f58870083"
+    },
+    "_note": "One HubSpot form (Sascab website lead) with firstname, email and message receives every site form; site.js packs the other fields into message."
   },
   "analytics": {
     "plausibleDomain": ""

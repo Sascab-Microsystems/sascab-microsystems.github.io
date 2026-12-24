@@ -128,16 +128,23 @@ function about(lang) {
 <section class="section"><div class="container two">
   <div><h2>${L(lang, 'Why we exist', 'Por qué existimos')}</h2>
     <p>${L(lang, 'Mexico builds medical devices and aircraft parts. We want more of the chips inside them designed here too, to the standard the rest of the industry uses.', 'México fabrica dispositivos médicos y partes de aeronaves. Queremos que más de los chips que llevan dentro también se diseñen aquí, con el estándar que usa el resto de la industria.')}</p>
-    <p>${L(lang, 'Sascab was founded by two physicists. One leads hardware and the business, the other leads verification.', 'Sascab la fundaron dos físicos. Uno dirige hardware y el negocio, el otro dirige la verificación.')}</p></div>
+    <p>${L(lang, 'Sascab was founded by two physicists, Julio César Izquierdo Azuara and Bernardo Fuentes Pérez.', 'Sascab la fundaron dos físicos, Julio César Izquierdo Azuara y Bernardo Fuentes Pérez.')}</p></div>
   <div><h2>${L(lang, 'How we work', 'Cómo trabajamos')}</h2>
     <ul class="ticks"><li>${L(lang, 'Fabless: we design, a foundry manufactures.', 'Fabless: nosotros diseñamos, una fundidora fabrica.')}</li><li>${L(lang, 'Every claim on this site points to a test, a proof or a sign-off report.', 'Cada afirmación de este sitio apunta a una prueba, una demostración formal o un reporte de sign-off.')}</li><li>${L(lang, 'Open process kits and open tools, so customers can inspect and reproduce our flow.', 'Kits de proceso y herramientas abiertas, para que los clientes puedan revisar y reproducir nuestro flujo.')}</li></ul></div>
+</div></section>
+<section class="section" aria-labelledby="team"><div class="container">
+  <div class="head"><h2 id="team">${L(lang, 'Founders', 'Fundadores')}</h2></div>
+  <div class="two">
+    <div><h3>Julio César Izquierdo Azuara</h3><p class="muted">${L(lang, 'Co-founder and CEO', 'Cofundador y director general')}</p><p>${L(lang, 'Physicist. Leads chip architecture, RTL to GDS and the business.', 'Físico. Dirige la arquitectura de los chips, el flujo de RTL a GDS y el negocio.')}</p></div>
+    <div><h3>Bernardo Fuentes Pérez</h3><p class="muted">${L(lang, 'Co-founder and CTO', 'Cofundador y director de tecnología')}</p><p>${L(lang, 'Physicist and software developer. Leads verification: testbenches, formal proofs and sign-off.', 'Físico y desarrollador de software. Dirige la verificación: bancos de prueba, demostraciones formales y sign-off.')}</p></div>
+  </div>
 </div></section>
 <section class="section section--well" aria-labelledby="tl"><div class="container">
   <div class="head"><h2 id="tl">${L(lang, 'So far', 'Hasta ahora')}</h2></div>
   <ol class="timeline">${tl.map(([y, t]) => `<li><span class="mono">${y}</span><p>${t}</p></li>`).join('')}</ol>
 </div></section>
 <section class="section"><div class="container split"><div><h2>${L(lang, 'Work with us', 'Trabaja con nosotros')}</h2><p>${L(lang, 'Design services, our own chips or training for your team.', 'Servicios de diseño, nuestros chips o capacitación para tu equipo.')}</p></div><div class="actions">${callButton(lang)}<a class="btn btn--quiet" href="${href(lang, 'contact')}">${L(lang, 'Contact', 'Contacto')}</a></div></div></section>`;
-  return page({ lang, key: 'about', title: L(lang, 'About', 'Nosotros'), description: L(lang, 'Sascab Microsystems is a fabless chip design house in Mexico City.', 'Sascab Microsystems es una casa de diseño de chips fabless en la Ciudad de México.'), body });
+  return page({ lang, key: 'about', title: L(lang, 'About us and our founders', 'Nosotros y nuestros fundadores'), description: L(lang, 'Sascab Microsystems is a fabless chip design house in Mexico City, founded by physicists Julio César Izquierdo Azuara and Bernardo Fuentes Pérez.', 'Sascab Microsystems es una casa de diseño de chips fabless en la Ciudad de México, fundada por los físicos Julio César Izquierdo Azuara y Bernardo Fuentes Pérez.'), body });
 }
 
 const fmtDate = (lang, d) => new Date(d + 'T12:00:00Z').toLocaleDateString(lang === 'es' ? 'es-MX' : 'en-US', { year: 'numeric', month: 'long' });

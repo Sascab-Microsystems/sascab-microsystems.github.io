@@ -113,7 +113,7 @@ export const page = ({ lang, key, product, title, description, body, scripts = [
 ${preload.join('\n')}
 <link rel="stylesheet" href="/assets/css/site.css?v=${site.version}">
 <script>document.documentElement.classList.add('js');</script>
-<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: 'Sascab Microsystems', url: site.origin, email: site.email, address: { '@type': 'PostalAddress', addressLocality: 'Mexico City', addressCountry: 'MX' } })}</script>
+<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', '@id': `${site.origin}/#org`, name: 'Sascab Microsystems', alternateName: 'Sascab', url: site.origin, logo: `${site.origin}/assets/img/og.jpg`, email: site.email, description: 'Fabless chip design house in Mexico City: RTL design and verification, RTL to GDS and tapeout, and chips for healthcare and aeronautics.', address: { '@type': 'PostalAddress', addressLocality: 'Mexico City', addressCountry: 'MX' }, founder: [{ '@type': 'Person', name: 'Julio César Izquierdo Azuara', jobTitle: 'Co-founder and CEO' }, { '@type': 'Person', name: 'Bernardo Fuentes Pérez', jobTitle: 'Co-founder and CTO' }], ...(site.linkedin ? { sameAs: [site.linkedin] } : {}) })}</script>
 </head>
 <body class="${bodyClass}">
 ${nav(lang, key, product)}

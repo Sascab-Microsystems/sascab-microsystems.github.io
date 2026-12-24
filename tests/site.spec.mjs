@@ -43,7 +43,18 @@ test('internal links resolve', async ({ page, request }, info) => {
   expect(bad).toEqual([]);
 });
 
-test('quote form: stepper, validation, honest offline message', async ({ page }) => {
+// Never reach the real HubSpot portal from tests: capture the payload instead.
+async function fakeHubspot(page, status = 200) {
+  const sent = [];
+  await page.route('https://api.hsforms.com/**', async (route) => {
+    sent.push(JSON.parse(route.request().postData() || '{}'));
+    await route.fulfill({ status, contentType: 'application/json', body: '{"inlineMessage":""}' });
+  });
+  return sent;
+}
+
+test('quote form: stepper, validation, packed HubSpot payload', async ({ page }) => {
+  const sent = await fakeHubspot(page);
   await page.goto('/quote/?product=SC-A01');
   const qty = page.locator('#qty');
   await expect(qty).toHaveValue('100');
@@ -66,10 +77,18 @@ test('quote form: stepper, validation, honest offline message', async ({ page })
   await page.fill('input[name="country"]', 'Mexico');
   await page.check('input[name="consent"]');
   await page.click('button[type="submit"]');
-  await expect(page.locator('.form__status')).toContainText('Nothing was sent');
+  await expect(page.locator('.form__ok')).toBeVisible();
+  expect(sent).toHaveLength(1);
+  const names = sent[0].fields.map((f) => f.name).sort();
+  expect(names).toEqual(['email', 'firstname', 'message']);
+  const message = sent[0].fields.find((f) => f.name === 'message').value;
+  expect(message).toContain('Form: quote');
+  expect(message).toContain('product: SC-A01');
+  expect(message).toContain('Flight termination for a 25 kg UAS');
 });
 
-test('every form refuses without consent and says nothing was sent', async ({ page }) => {
+test('every form refuses without consent, and a failed send says so', async ({ page }) => {
+  const sent = await fakeHubspot(page, 500);
   for (const r of ['/demo/', '/contact/', '/es/contact/']) {
     await page.goto(r);
     const f = page.locator('form[data-form]').first();
@@ -79,10 +98,12 @@ test('every form refuses without consent and says nothing was sent', async ({ pa
     }
     for (const s of await f.locator('select[required]').all()) await s.selectOption({ index: 1 });
     await f.locator('button[type="submit"]').click();
-    await expect(f.locator('.form__status')).not.toContainText(/Nothing was sent|No se envió/);
+    await expect(f.locator('.form__status')).toHaveClass(/is-error/);
+    const before = sent.length;
     await f.locator('input[name="consent"]').check();
     await f.locator('button[type="submit"]').click();
-    await expect(f.locator('.form__status')).toContainText(/Nothing was sent|No se envió nada/);
+    await expect(f.locator('.form__status')).toHaveClass(/is-error/);
+    expect(sent.length).toBe(before + 1);
   }
 });
 

@@ -126,12 +126,20 @@ $$('form[data-form]').forEach((f) => {
   for (const [k, v] of qs) { const el = f.elements.namedItem(k); if (el && !el.value) el.value = v; }
 });
 
+// One HubSpot form (firstname, email, message) receives every site form;
+// the other fields travel as labeled lines in the message.
 function hubspotPayload(form) {
   const fields = [];
+  const lines = [`Form: ${form.dataset.form || 'site'}`];
+  let note = '';
   for (const [name, value] of new FormData(form)) {
     if (name === 'consent' || value === '') continue;
-    fields.push({ objectTypeId: '0-1', name, value: String(value) });
+    if (name === 'firstname' || name === 'email') fields.push({ objectTypeId: '0-1', name, value: String(value) });
+    else if (name === 'message' || name === 'description') note = String(value);
+    else lines.push(`${name}: ${value}`);
   }
+  if (note) lines.push('', note);
+  fields.push({ objectTypeId: '0-1', name: 'message', value: lines.join('\n').slice(0, 65000) });
   return {
     fields,
     context: { pageUri: location.href, pageName: document.title },
