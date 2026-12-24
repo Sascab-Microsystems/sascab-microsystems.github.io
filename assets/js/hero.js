@@ -1,0 +1,1 @@
+var n=document.querySelector("[data-hero]");if(n){let t=["scroll","wheel","pointermove","pointerdown","touchstart","keydown"],r=!1,o=()=>{r||(r=!0,t.forEach(e=>removeEventListener(e,o)),import("./chunks/hero3d.src-NXOC4IMD.js").then(e=>e.boot()))};matchMedia("(prefers-reduced-motion: reduce)").matches||window.__heroNow?o():t.forEach(e=>addEventListener(e,o,{passive:!0}))}

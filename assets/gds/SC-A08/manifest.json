@@ -1,0 +1,223 @@
+{
+ "id": "SC-A08",
+ "top": "tt_um_sascab_rclink_hub",
+ "pdk": "sky130A",
+ "source": "tt_um_sascab_rclink_hub.gds",
+ "die_um": [
+  334.88,
+  225.76
+ ],
+ "grid_nm": 6,
+ "bytes": 5539666,
+ "encoding": "leb128-delta-v1",
+ "layers": [
+  {
+   "id": "nwell",
+   "label": "N-well",
+   "gds": [
+    64,
+    20
+   ],
+   "color": "#3A3F3C",
+   "z": 0,
+   "kind": "well",
+   "rects": 12240,
+   "polys": 373,
+   "rectOffset": 0,
+   "polyOffset": 85841,
+   "end": 91622
+  },
+  {
+   "id": "diff",
+   "label": "Diffusion",
+   "gds": [
+    65,
+    20
+   ],
+   "color": "#6F7D57",
+   "z": 1,
+   "kind": "device",
+   "rects": 19202,
+   "polys": 5549,
+   "rectOffset": 91622,
+   "polyOffset": 216426,
+   "end": 354391
+  },
+  {
+   "id": "poly",
+   "label": "Polysilicon",
+   "gds": [
+    66,
+    20
+   ],
+   "color": "#B4553D",
+   "z": 2,
+   "kind": "device",
+   "rects": 1118,
+   "polys": 35095,
+   "rectOffset": 354391,
+   "polyOffset": 360855,
+   "end": 1381688
+  },
+  {
+   "id": "licon",
+   "label": "Local contact",
+   "gds": [
+    66,
+    44
+   ],
+   "color": "#E3D7B8",
+   "z": 3,
+   "kind": "via",
+   "rects": 169654,
+   "polys": 256,
+   "rectOffset": 1381688,
+   "polyOffset": 2239034,
+   "end": 2242162
+  },
+  {
+   "id": "li1",
+   "label": "Local interconnect",
+   "gds": [
+    67,
+    20
+   ],
+   "color": "#8C9094",
+   "z": 4,
+   "kind": "metal",
+   "rects": 35728,
+   "polys": 36601,
+   "rectOffset": 2242162,
+   "polyOffset": 2429741,
+   "end": 3828945
+  },
+  {
+   "id": "mcon",
+   "label": "Metal contact",
+   "gds": [
+    67,
+    44
+   ],
+   "color": "#EDE3C8",
+   "z": 5,
+   "kind": "via",
+   "rects": 136379,
+   "polys": 248,
+   "rectOffset": 3828945,
+   "polyOffset": 4455406,
+   "end": 4458404
+  },
+  {
+   "id": "met1",
+   "label": "Metal 1",
+   "gds": [
+    68,
+    20
+   ],
+   "color": "#B89656",
+   "z": 6,
+   "kind": "metal",
+   "rects": 29051,
+   "polys": 12284,
+   "rectOffset": 4458404,
+   "polyOffset": 4622239,
+   "end": 5097498
+  },
+  {
+   "id": "via1",
+   "label": "Via 1",
+   "gds": [
+    68,
+    44
+   ],
+   "color": "#F1E7CC",
+   "z": 7,
+   "kind": "via",
+   "rects": 19933,
+   "polys": 0,
+   "rectOffset": 5097498,
+   "polyOffset": 5195124,
+   "end": 5195124
+  },
+  {
+   "id": "met2",
+   "label": "Metal 2",
+   "gds": [
+    69,
+    20
+   ],
+   "color": "#CDB173",
+   "z": 8,
+   "kind": "metal",
+   "rects": 698,
+   "polys": 7216,
+   "rectOffset": 5195124,
+   "polyOffset": 5199476,
+   "end": 5480837
+  },
+  {
+   "id": "via2",
+   "label": "Via 2",
+   "gds": [
+    69,
+    44
+   ],
+   "color": "#F1E7CC",
+   "z": 9,
+   "kind": "via",
+   "rects": 3782,
+   "polys": 0,
+   "rectOffset": 5480837,
+   "polyOffset": 5500325,
+   "end": 5500325
+  },
+  {
+   "id": "met3",
+   "label": "Metal 3",
+   "gds": [
+    70,
+    20
+   ],
+   "color": "#A3874A",
+   "z": 10,
+   "kind": "metal",
+   "rects": 697,
+   "polys": 510,
+   "rectOffset": 5500325,
+   "polyOffset": 5504670,
+   "end": 5522685
+  },
+  {
+   "id": "via3",
+   "label": "Via 3",
+   "gds": [
+    70,
+    44
+   ],
+   "color": "#F1E7CC",
+   "z": 11,
+   "kind": "via",
+   "rects": 2902,
+   "polys": 0,
+   "rectOffset": 5522685,
+   "polyOffset": 5537457,
+   "end": 5537457
+  },
+  {
+   "id": "met4",
+   "label": "Metal 4",
+   "gds": [
+    71,
+    20
+   ],
+   "color": "#DCC690",
+   "z": 12,
+   "kind": "metal",
+   "rects": 29,
+   "polys": 71,
+   "rectOffset": 5537457,
+   "polyOffset": 5537669,
+   "end": 5539666
+  }
+ ]
+}

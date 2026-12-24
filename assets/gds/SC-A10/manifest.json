@@ -1,0 +1,255 @@
+{
+ "id": "SC-A10",
+ "top": "tt_um_sascab_slc",
+ "pdk": "ihp-sg13g2",
+ "source": "tt_um_sascab_slc.gds",
+ "die_um": [
+  854.4,
+  313.74
+ ],
+ "grid_nm": 14,
+ "bytes": 11832836,
+ "encoding": "leb128-delta-v1",
+ "layers": [
+  {
+   "id": "nwell",
+   "label": "N-well",
+   "gds": [
+    31,
+    0
+   ],
+   "color": "#3A3F3C",
+   "z": 0,
+   "kind": "well",
+   "rects": 26575,
+   "polys": 1104,
+   "rectOffset": 0,
+   "polyOffset": 176079,
+   "end": 214525
+  },
+  {
+   "id": "activ",
+   "label": "Active",
+   "gds": [
+    1,
+    0
+   ],
+   "color": "#6F7D57",
+   "z": 1,
+   "kind": "device",
+   "rects": 95482,
+   "polys": 17203,
+   "rectOffset": 214525,
+   "polyOffset": 734703,
+   "end": 1130753
+  },
+  {
+   "id": "poly",
+   "label": "Gate poly",
+   "gds": [
+    5,
+    0
+   ],
+   "color": "#B4553D",
+   "z": 2,
+   "kind": "device",
+   "rects": 10483,
+   "polys": 68274,
+   "rectOffset": 1130753,
+   "polyOffset": 1184854,
+   "end": 2935068
+  },
+  {
+   "id": "cont",
+   "label": "Contact",
+   "gds": [
+    6,
+    0
+   ],
+   "color": "#E3D7B8",
+   "z": 3,
+   "kind": "via",
+   "rects": 734565,
+   "polys": 449,
+   "rectOffset": 2935068,
+   "polyOffset": 6132837,
+   "end": 6138292
+  },
+  {
+   "id": "met1",
+   "label": "Metal 1",
+   "gds": [
+    8,
+    0
+   ],
+   "color": "#B89656",
+   "z": 4,
+   "kind": "metal",
+   "rects": 93486,
+   "polys": 84358,
+   "rectOffset": 6138292,
+   "polyOffset": 6599500,
+   "end": 9285900
+  },
+  {
+   "id": "via1",
+   "label": "Via 1",
+   "gds": [
+    19,
+    0
+   ],
+   "color": "#F1E7CC",
+   "z": 5,
+   "kind": "via",
+   "rects": 55488,
+   "polys": 0,
+   "rectOffset": 9285900,
+   "polyOffset": 9549811,
+   "end": 9549811
+  },
+  {
+   "id": "met2",
+   "label": "Metal 2",
+   "gds": [
+    10,
+    0
+   ],
+   "color": "#CDB173",
+   "z": 6,
+   "kind": "metal",
+   "rects": 1852,
+   "polys": 44156,
+   "rectOffset": 9549811,
+   "polyOffset": 9561341,
+   "end": 10785428
+  },
+  {
+   "id": "via2",
+   "label": "Via 2",
+   "gds": [
+    29,
+    0
+   ],
+   "color": "#F1E7CC",
+   "z": 7,
+   "kind": "via",
+   "rects": 56356,
+   "polys": 0,
+   "rectOffset": 10785428,
+   "polyOffset": 11062312,
+   "end": 11062312
+  },
+  {
+   "id": "met3",
+   "label": "Metal 3",
+   "gds": [
+    30,
+    0
+   ],
+   "color": "#A3874A",
+   "z": 8,
+   "kind": "metal",
+   "rects": 14014,
+   "polys": 13826,
+   "rectOffset": 11062312,
+   "polyOffset": 11146423,
+   "end": 11517172
+  },
+  {
+   "id": "via3",
+   "label": "Via 3",
+   "gds": [
+    49,
+    0
+   ],
+   "color": "#F1E7CC",
+   "z": 9,
+   "kind": "via",
+   "rects": 18959,
+   "polys": 0,
+   "rectOffset": 11517172,
+   "polyOffset": 11607915,
+   "end": 11607915
+  },
+  {
+   "id": "met4",
+   "label": "Metal 4",
+   "gds": [
+    50,
+    0
+   ],
+   "color": "#DCC690",
+   "z": 10,
+   "kind": "metal",
+   "rects": 4629,
+   "polys": 4110,
+   "rectOffset": 11607915,
+   "polyOffset": 11637016,
+   "end": 11739520
+  },
+  {
+   "id": "via4",
+   "label": "Via 4",
+   "gds": [
+    66,
+    0
+   ],
+   "color": "#F1E7CC",
+   "z": 11,
+   "kind": "via",
+   "rects": 11262,
+   "polys": 0,
+   "rectOffset": 11739520,
+   "polyOffset": 11791558,
+   "end": 11791558
+  },
+  {
+   "id": "met5",
+   "label": "Metal 5",
+   "gds": [
+    67,
+    0
+   ],
+   "color": "#E2CF9C",
+   "z": 12,
+   "kind": "metal",
+   "rects": 3053,
+   "polys": 310,
+   "rectOffset": 11791558,
+   "polyOffset": 11811080,
+   "end": 11819672
+  },
+  {
+   "id": "topvia1",
+   "label": "Top via 1",
+   "gds": [
+    125,
+    0
+   ],
+   "color": "#F1E7CC",
+   "z": 13,
+   "kind": "via",
+   "rects": 2805,
+   "polys": 0,
+   "rectOffset": 11819672,
+   "polyOffset": 11832480,
+   "end": 11832480
+  },
+  {
+   "id": "topmet1",
+   "label": "Top metal 1",
+   "gds": [
+    126,
+    0
+   ],
+   "color": "#EADDB6",
+   "z": 14,
+   "kind": "metal",
+   "rects": 41,
+   "polys": 1,
+   "rectOffset": 11832480,
+   "polyOffset": 11832808,
+   "end": 11832836
+  }
+ ]
+}

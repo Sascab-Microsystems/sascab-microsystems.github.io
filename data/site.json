@@ -1,0 +1,20 @@
+{
+  "version": "2.0.0-dev",
+  "origin": "https://sascabmicro.com",
+  "email": "contacto@sascabmicro.com",
+  "phone": "+52 56 2766 8073",
+  "whatsapp": "",
+  "meetingsUrl": "",
+  "linkedin": "",
+  "stripe": {
+    "feasibilityStudyLink": "",
+    "feasibilityStudyPriceMXN": null,
+    "feasibilityStudyPriceUSD": null
+  },
+  "hubspot": {
+    "portalId": "",
+    "forms": { "quote": "", "demo": "", "contact": "", "guide": "", "linkedin": "", "call": "" }
+  },
+  "analytics": { "plausibleDomain": "" },
+  "_todo": "Julio fills these before launch: whatsapp (digits only, e.g. 525627668073), meetingsUrl (HubSpot meetings or Google Calendar booking page), linkedin (company page URL), stripe.feasibilityStudyLink (Stripe Payment Link), hubspot.portalId and the form GUIDs. Empty values keep the related button in its honest 'not connected yet' state."
+}

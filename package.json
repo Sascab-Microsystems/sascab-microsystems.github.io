@@ -1,0 +1,23 @@
+{
+  "name": "sascab-microsystems-site",
+  "private": true,
+  "version": "2.0.0",
+  "description": "Sascab Microsystems website: static pages generated from catalog data, served by GitHub Pages.",
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "serve": "node tools/serve.mjs",
+    "test": "playwright test",
+    "lighthouse": "node tools/lighthouse.mjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/hanken-grotesk": "^5.3.1",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@fontsource-variable/newsreader": "^5.3.1",
+    "@playwright/test": "^1.66.1",
+    "esbuild": "^0.28.2",
+    "lighthouse": "^13.9.1",
+    "three": "^0.188.0",
+    "yaml": "^2.9.1"
+  }
+}

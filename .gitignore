@@ -1,0 +1,7 @@
+node_modules/
+.hallmark/*.png
+.hallmark/before/
+.hallmark/after/
+test-results/
+playwright-report/
+.cache/

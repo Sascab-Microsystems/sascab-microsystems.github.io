@@ -1,0 +1,3294 @@
+[
+ {
+  "id": "SC-H01",
+  "slug": "sc-h01-biorle",
+  "name": "BioRLE",
+  "division": "Healthcare",
+  "tagline": "Lossless ECG compressor between the ADS1292R front end and the radio MCU of a wearable.",
+  "summary": "BioRLE reads ECG frames from a TI ADS1292R analog front end over SPI, compresses one channel losslessly and streams the result over UART to the host MCU. Fewer bytes to store or transmit means less radio and flash energy in Holter, patch and telemetry monitors, and the host reconstructs every sample exactly.",
+  "features": [
+   "BioRLE-2: delta coding plus adaptive Rice coding in 512-sample blocks, one code bit per clock",
+   "Lossless: the host decoder reconstructs every sample exactly from sample 0",
+   "3.54x / 3.78x / 4.94x on MIT-BIH records 100-109 (raw / ADS1292R gain 12 / gain 6 scaling)",
+   "ADS1292R SPI receiver (mode 1, 72-bit frames) with 2-flop synchronizers and frame checks; CH1/CH2 select",
+   "UART output at 921,600 bps (8N1); the packer stalls the encoder instead of dropping bytes",
+   "C99 streaming host decoder: 712 bytes of Cortex-M4 code, no heap"
+  ],
+  "applications": [
+   "Holter ECG recorders",
+   "Wearable ECG patches",
+   "Wireless cardiac telemetry and remote monitoring"
+  ],
+  "customers": [
+   "Holter and patch ECG device makers",
+   "Wearable cardiac monitoring OEMs and their design houses"
+  ],
+  "interfaces": [
+   "ADS1292R SPI input (mode 1, 72-bit frame), SPI clock up to 4 MHz treated as data",
+   "UART output, 8N1 at 921,600 bps",
+   "Control pins: bypass, flush, channel select",
+   "Status pins: data ready, frame active, SPI error, escape, block toggle, k class, sticky overrun and sample-drop flags"
+  ],
+  "companions": [
+   "TI ADS1292R ECG analog front end",
+   "Host MCU with radio (for example nRF52840 or STM32L4)"
+  ],
+  "replaces": "Compression in host MCU firmware, or no compression and a larger radio and flash energy budget.",
+  "limitations": [
+   "One ECG channel per stream (CH1 or CH2 selected by pin)",
+   "Works with the ADS1292R frame format only",
+   "Compression ratio depends on the signal and the AFE gain; figures are from MIT-BIH records 100-109"
+  ],
+  "regulatory": "Sold as a component; the device maker owns the medical-device regulatory submission (FDA, COFEPRIS, CE).",
+  "fto": "not screened",
+  "versions": [
+   {
+    "version": "BioRLE-2 (GF180MCU-D, 1x2 tile)",
+    "status": "Tiny Tapeout project 7457 (GF 26e), sent to fabrication (confirmed by Julio 2026-12-24); public repository tt-biorle2 (Apache 2.0)",
+    "highlights": "Adaptive Rice coding, 3.54x raw MIT-BIH, all CI jobs green, SDF simulation pass at 3 corners"
+   },
+   {
+    "version": "BioRLE-1 v1.1 (SKY130, 1x1 tile)",
+    "status": "Tapeout-ready (precheck pass, CI run 76346291996); not fabricated",
+    "highlights": "Delta + run-length coding, 1.13x raw MIT-BIH; superseded by BioRLE-2"
+   }
+  ],
+  "pinout": [
+   {
+    "pin": "ui[0]",
+    "signal": "spi_mosi"
+   },
+   {
+    "pin": "ui[1]",
+    "signal": "spi_sck"
+   },
+   {
+    "pin": "ui[2]",
+    "signal": "spi_cs_n"
+   },
+   {
+    "pin": "ui[3]",
+    "signal": "bypass"
+   },
+   {
+    "pin": "ui[4]",
+    "signal": "flush"
+   },
+   {
+    "pin": "ui[6]",
+    "signal": "channel_sel"
+   },
+   {
+    "pin": "uo[0]",
+    "signal": "uart_tx"
+   },
+   {
+    "pin": "uo[1]",
+    "signal": "drdy"
+   },
+   {
+    "pin": "uo[2]",
+    "signal": "frame_active"
+   },
+   {
+    "pin": "uo[3]",
+    "signal": "spi_error"
+   },
+   {
+    "pin": "uo[4]",
+    "signal": "escape"
+   },
+   {
+    "pin": "uo[5]",
+    "signal": "block_toggle"
+   },
+   {
+    "pin": "uo[6]",
+    "signal": "k_class[0]"
+   },
+   {
+    "pin": "uo[7]",
+    "signal": "k_class[1]"
+   },
+   {
+    "pin": "uio[0]",
+    "signal": "uart_overrun (sticky)"
+   },
+   {
+    "pin": "uio[1]",
+    "signal": "sample_drop (sticky)"
+   }
+  ],
+  "status": "In fabrication (Tiny Tapeout, GF180MCU)",
+  "statusNote": "BioRLE-2 GDS hardened on Tiny Tapeout CI (GF180MCU-D); sent to fabrication on Tiny Tapeout GF 26e (confirmed 2026-12-24), silicon not yet received",
+  "silicon": {
+   "process": "GlobalFoundries GF180MCU (180 nm)",
+   "pdk": "gf180mcuD",
+   "tiles": "1x2",
+   "die_um": [
+    346.64,
+    325.36
+   ],
+   "cells": 2241,
+   "utilization": 34,
+   "clock_mhz": 25,
+   "power_mw": null,
+   "power_note": "not recorded for the GF180 build",
+   "top": "tt_um_biorle2"
+  },
+  "signoff": {
+   "clean": true,
+   "corners": 9,
+   "setup_ns": 1.85,
+   "setup_corner": "max_ss_125C_3v00",
+   "hold_ns": null,
+   "hold_corner": null,
+   "gl": "PASS (CI gl_test)",
+   "sdf": [
+    {
+     "corner": "nom_tt_025C_3v30",
+     "result": "PASS",
+     "tests": "3/3 pass"
+    },
+    {
+     "corner": "max_ss_125C_3v00",
+     "result": "PASS",
+     "tests": "3/3 pass"
+    },
+    {
+     "corner": "min_ff_n40C_3v60",
+     "result": "PASS",
+     "tests": "3/3 pass"
+    }
+   ]
+  },
+  "verification": {
+   "lint": "Synthesizes and hardens without errors on CI (gds and precheck jobs green)",
+   "simulation": "4/4 encoder unit tests, 5/5 system tests (MIT-BIH record 100 bit-exact), 3/3 TT tests on RTL and gate level; host decoder 6/6 vector sets bit-exact",
+   "formal": "Unbounded k-induction for biorle2_rice_enc (accumulator bound, optimal k, escape field) and biorle2_pack (no byte without UART space, zero padding)",
+   "suites": [
+    "enc",
+    "system",
+    "tt"
+   ],
+   "proofs": [
+    "rice_enc",
+    "pack"
+   ]
+  },
+  "gds": {
+   "pdk": "gf180mcuD",
+   "die_um": [
+    346.64,
+    325.36
+   ],
+   "bytes": 2738958
+  },
+  "datasheet": "/datasheets/SC-H01-datasheet.pdf"
+ },
+ {
+  "id": "SC-H02",
+  "slug": "sc-h02-neuropulse",
+  "name": "NeuroPulse",
+  "division": "Healthcare",
+  "tagline": "Hardware TENS/EMS pulse sequencer whose safety limits firmware cannot override.",
+  "summary": "NeuroPulse is a two-channel pulse sequencer that moves pulse timing and every safety limit of a TENS, EMS or neurostimulation device into hardware. The host MCU only configures parameters over SPI and kicks a watchdog. A device maker gets a smaller firmware safety case, because an E-stop, external fault or hung MCU turns the outputs off without software.",
+  "features": [
+   "2 independent channels, biphasic (charge-balanced) or monophasic pulses",
+   "Pulse width 10 us to 2.55 ms per phase and pulse period 10 us to 655 ms, both in 10 us steps",
+   "8-bit amplitude per channel, output as a 97.7 kHz PWM for an external current DAC, with a programmable per-pulse soft-start ramp",
+   "Limits on maximum pulse width, maximum amplitude and minimum period clamp every setting and can be locked until reset",
+   "E-stop, external fault input and heartbeat watchdog (1-255 ms) switch the outputs off in under 200 ns; re-arming needs a rising edge on arm after the fault is cleared",
+   "Phase A and phase B of a channel are never active together (formally proven)"
+  ],
+  "applications": [
+   "TENS pain-relief devices",
+   "EMS muscle stimulators",
+   "Neurostimulation and physiotherapy devices"
+  ],
+  "customers": [
+   "TENS and EMS device makers",
+   "Contract manufacturers of stimulation devices",
+   "Neurostimulation startups"
+  ],
+  "interfaces": [
+   "Host SPI slave, mode 0, up to 4 MHz, 16-bit frames (R/W bit + 7-bit address, then data byte)",
+   "Inputs: arm, estop_n, fault_in_n, heartbeat (all through 2-flip-flop synchronizers)",
+   "Outputs: two drive lines per channel (phase A and B), two amplitude PWM outputs, fault and active indicators"
+  ],
+  "companions": [
+   "External H-bridge output driver",
+   "External current DAC (fed by the amplitude PWM)",
+   "External over-current comparator (drives fault_in_n)",
+   "Host MCU"
+  ],
+  "replaces": "Pulse timing generated by an MCU timer with the safety limits enforced in safety-critical firmware.",
+  "limitations": [
+   "Does not include the high-voltage output stage, H-bridge or current DAC; these are external",
+   "Limit registers cannot be changed after lock until the next reset",
+   "Clearing a fault requires clear_fault and a new rising edge on arm; it never re-arms automatically"
+  ],
+  "regulatory": "The spec cites IEC 60601-2-10 and IEC 62304 as the context for the firmware it replaces; the device maker owns the medical-device regulatory submission.",
+  "fto": "not screened",
+  "versions": [],
+  "pinout": [
+   {
+    "pin": "ui[0]",
+    "signal": "spi_sck"
+   },
+   {
+    "pin": "ui[1]",
+    "signal": "spi_mosi"
+   },
+   {
+    "pin": "ui[2]",
+    "signal": "spi_cs_n"
+   },
+   {
+    "pin": "ui[3]",
+    "signal": "arm"
+   },
+   {
+    "pin": "ui[4]",
+    "signal": "estop_n"
+   },
+   {
+    "pin": "ui[5]",
+    "signal": "fault_in_n"
+   },
+   {
+    "pin": "ui[6]",
+    "signal": "heartbeat"
+   },
+   {
+    "pin": "uo[0]",
+    "signal": "ch0_a"
+   },
+   {
+    "pin": "uo[1]",
+    "signal": "ch0_b"
+   },
+   {
+    "pin": "uo[2]",
+    "signal": "ch1_a"
+   },
+   {
+    "pin": "uo[3]",
+    "signal": "ch1_b"
+   },
+   {
+    "pin": "uo[4]",
+    "signal": "amp0_pwm"
+   },
+   {
+    "pin": "uo[5]",
+    "signal": "amp1_pwm"
+   },
+   {
+    "pin": "uo[6]",
+    "signal": "fault"
+   },
+   {
+    "pin": "uo[7]",
+    "signal": "active"
+   },
+   {
+    "pin": "uio[0]",
+    "signal": "spi_miso"
+   }
+  ],
+  "status": "Verified RTL and signed-off GDS",
+  "statusNote": "GDS hardened and signed off; not fabricated",
+  "silicon": {
+   "process": "GlobalFoundries GF180MCU (180 nm)",
+   "pdk": "gf180mcuD",
+   "tiles": "1x2",
+   "die_um": [
+    346.64,
+    325.36
+   ],
+   "cells": 3279,
+   "utilization": 62.5,
+   "clock_mhz": 25,
+   "power_mw": 4.187,
+   "power_note": "post-layout OpenROAD estimate, default activity, nominal corner; not measured silicon",
+   "top": "tt_um_sascab_neuropulse"
+  },
+  "signoff": {
+   "clean": true,
+   "corners": 9,
+   "setup_ns": 3.99,
+   "setup_corner": "max_ss_125C_3v00",
+   "hold_ns": 0.69,
+   "hold_corner": "min_ff_n40C_3v60",
+   "gl": "PASS (1/1)",
+   "sdf": [
+    {
+     "corner": "nom_ss_125C_3v00",
+     "result": "PASS",
+     "tests": "1/1 pass, 0 fail"
+    },
+    {
+     "corner": "nom_ff_n40C_3v60",
+     "result": "PASS",
+     "tests": "1/1 pass, 0 fail"
+    }
+   ]
+  },
+  "verification": {
+   "lint": "Verilator `-Wall` lint clean",
+   "simulation": "11/11 pass (9 system, 1 real-time, 1 TT CI)",
+   "formal": "SymbiYosys k-induction proof (P1-P4 safety properties)",
+   "suites": [
+    "realtime",
+    "system"
+   ],
+   "proofs": [
+    "np_safety_props.sby"
+   ]
+  },
+  "gds": null,
+  "datasheet": "/datasheets/SC-H02-datasheet.pdf"
+ },
+ {
+  "id": "SC-H03",
+  "slug": "sc-h03-biobeat",
+  "name": "BioBeat",
+  "division": "Healthcare",
+  "tagline": "ECG QRS and R-R interval detector that lets the MCU sleep until the next heartbeat.",
+  "summary": "BioBeat listens passively to an ADS1292R SPI bus, detects QRS complexes and tracks R-R intervals and rhythm flags. The host MCU can sleep until the beat pin rises. It is aimed at Holter monitors, ECG patches and wearables that run QRS detection in firmware today.",
+  "features": [
+   "Integer QRS detector: prefilter, derivative, integrator, adaptive signal/noise thresholds, refractory period",
+   "R-R last and running average, beat count, and flags for irregular rhythm, bradycardia, tachycardia and pause",
+   "Works at any sample rate up to several kSPS; default parameters assume 360 SPS",
+   "Bit-exact with the reference model; on MIT-BIH records 100-109 (21,669 beats, 150 ms window) sensitivity 96.02 % and positive predictivity 96.00 %",
+   "Beat output pin (high from beat until next sample) for MCU wake-up",
+   "Frames of the wrong length are discarded and flagged with spi_error"
+  ],
+  "applications": [
+   "Holter monitors",
+   "ECG patches",
+   "Wearable heart-rate and rhythm monitors"
+  ],
+  "customers": [
+   "Holter and patch ECG OEMs",
+   "Wearable health device makers",
+   "Contract manufacturers of ECG devices"
+  ],
+  "interfaces": [
+   "Passive listener on the ADS1292R SPI bus (72-bit frames; CH1 or CH2 selected by a pin)",
+   "Host SPI slave, mode 0, 16-bit frame (R/W bit + 7-bit address, then data)",
+   "Status pins: beat, irregular, brady, tachy, pause, learning, drdy, spi_error"
+  ],
+  "companions": [
+   "TI ADS1292R",
+   "Host MCU"
+  ],
+  "replaces": "QRS detection in MCU firmware or in AFE-integrated DSPs.",
+  "limitations": [
+   "Accuracy figures cover 10 of 48 MIT-BIH records; record 108 is a weak case (sensitivity about 70 %)",
+   "The full database will be evaluated before any accuracy claim in a datasheet",
+   "Detects beats and rhythm flags only; it is not a diagnostic classifier"
+  ],
+  "regulatory": "Sold as a component; the device maker carries the regulatory burden (FDA/COFEPRIS).",
+  "fto": "not screened",
+  "versions": [],
+  "pinout": [
+   {
+    "pin": "ui[0]",
+    "signal": "ads_dout"
+   },
+   {
+    "pin": "ui[1]",
+    "signal": "ads_sclk"
+   },
+   {
+    "pin": "ui[2]",
+    "signal": "ads_cs_n"
+   },
+   {
+    "pin": "ui[3]",
+    "signal": "host_sck"
+   },
+   {
+    "pin": "ui[4]",
+    "signal": "host_mosi"
+   },
+   {
+    "pin": "ui[5]",
+    "signal": "host_cs_n"
+   },
+   {
+    "pin": "ui[6]",
+    "signal": "channel_sel"
+   },
+   {
+    "pin": "uo[0]",
+    "signal": "beat"
+   },
+   {
+    "pin": "uo[1]",
+    "signal": "irregular"
+   },
+   {
+    "pin": "uo[2]",
+    "signal": "brady"
+   },
+   {
+    "pin": "uo[3]",
+    "signal": "tachy"
+   },
+   {
+    "pin": "uo[4]",
+    "signal": "pause"
+   },
+   {
+    "pin": "uo[5]",
+    "signal": "learning"
+   },
+   {
+    "pin": "uo[6]",
+    "signal": "drdy"
+   },
+   {
+    "pin": "uo[7]",
+    "signal": "spi_error"
+   },
+   {
+    "pin": "uio[0]",
+    "signal": "host_miso"
+   }
+  ],
+  "status": "Verified RTL and signed-off GDS",
+  "statusNote": "GDS hardened and signed off; not fabricated",
+  "silicon": {
+   "process": "IHP SG13G2 (130 nm SiGe BiCMOS, CMOS logic)",
+   "pdk": "ihp-sg13g2",
+   "tiles": "2x2",
+   "die_um": [
+    419.52,
+    313.74
+   ],
+   "cells": 4968,
+   "utilization": 54.1,
+   "clock_mhz": 25,
+   "power_mw": 0.886,
+   "power_note": "post-layout OpenROAD estimate, default activity, nominal corner; not measured silicon",
+   "top": "tt_um_sascab_biobeat"
+  },
+  "signoff": {
+   "clean": true,
+   "corners": 3,
+   "setup_ns": 28.63,
+   "setup_corner": "nom_slow_1p08V_125C",
+   "hold_ns": 0.17,
+   "hold_corner": "nom_fast_1p32V_m40C",
+   "gl": "PASS (1/1)",
+   "sdf": [
+    {
+     "corner": "nom_slow_1p08V_125C",
+     "result": "PASS",
+     "tests": "1/1 pass, 0 fail"
+    },
+    {
+     "corner": "nom_fast_1p32V_m40C",
+     "result": "PASS",
+     "tests": "1/1 pass, 0 fail"
+    }
+   ]
+  },
+  "verification": {
+   "lint": "Verilator `-Wall` lint clean",
+   "simulation": "10/10 pass (5 bit-exact detect, 4 system, 1 TT CI)",
+   "formal": "k-induction proof of detector invariants (mutation-checked)",
+   "suites": [
+    "detect",
+    "system"
+   ],
+   "proofs": [
+    "bb_detect_props.sby"
+   ]
+  },
+  "gds": {
+   "pdk": "ihp-sg13g2",
+   "die_um": [
+    419.52,
+    313.74
+   ],
+   "bytes": 5272822
+  },
+  "datasheet": "/datasheets/SC-H03-datasheet.pdf"
+ },
+ {
+  "id": "SC-H04",
+  "slug": "sc-h04-myofeat",
+  "name": "MyoFeat",
+  "division": "Healthcare",
+  "tagline": "4-channel surface-EMG feature extractor for prosthetic and rehab controllers.",
+  "summary": "MyoFeat listens passively to an ADS1294/1296/1298 bus and computes the standard time-domain EMG features (MAV, WL, ZC, SSC) per channel, with muscle-activity flags. It supplies the input of pattern-recognition controllers in fixed logic, so the MCU does not have to compute features in firmware.",
+  "features": [
+   "4 feature channels, each using bits [23:12] of the 24-bit ADS129x word (12-bit signed)",
+   "Window of 2^k frames, k = 4..8 (16 to 256 frames)",
+   "Features per window: MAV, waveform length, zero crossings, slope sign changes (multiplier-free), latched as 16-bit saturating values",
+   "Per-channel activity flags with hysteresis (on when MAV > 8*ON_THR, off when MAV < 8*OFF_THR)",
+   "Frame rate up to about 20 kSPS per channel at 3 MHz SCLK",
+   "Wrong-length frames are discarded and set spi_error"
+  ],
+  "applications": [
+   "Myoelectric prosthetics",
+   "Rehabilitation devices",
+   "EMG-controlled wearable interfaces"
+  ],
+  "customers": [
+   "Prosthetics OEMs",
+   "Rehabilitation device startups",
+   "Research EMG instrument makers"
+  ],
+  "interfaces": [
+   "Passive listener on the ADS1294/1296/1298 SPI bus (120-bit and 216-bit frames tested)",
+   "Host SPI slave, mode 0, 16-bit frame (R/W bit + 7-bit address, then data)",
+   "Pins: active_ch0..3, window_toggle, any_active, frame_toggle, spi_error"
+  ],
+  "companions": [
+   "TI ADS1294",
+   "TI ADS1296",
+   "TI ADS1298",
+   "Host MCU"
+  ],
+  "replaces": "EMG feature extraction in MCU firmware; no dedicated chip was found.",
+  "limitations": [
+   "A trained pattern classifier (LDA) is planned for the L2 version and is not in this release",
+   "Features are computed on the upper 12 bits of the 24-bit sample",
+   "Window length is limited to 16-256 frames"
+  ],
+  "regulatory": "Sold as a component; the device maker owns the medical-device regulatory submission.",
+  "fto": "not screened",
+  "versions": [],
+  "pinout": [
+   {
+    "pin": "ui[0]",
+    "signal": "ads_dout"
+   },
+   {
+    "pin": "ui[1]",
+    "signal": "ads_sclk"
+   },
+   {
+    "pin": "ui[2]",
+    "signal": "ads_cs_n"
+   },
+   {
+    "pin": "ui[3]",
+    "signal": "host_sck"
+   },
+   {
+    "pin": "ui[4]",
+    "signal": "host_mosi"
+   },
+   {
+    "pin": "ui[5]",
+    "signal": "host_cs_n"
+   },
+   {
+    "pin": "uo[0]",
+    "signal": "active_ch0"
+   },
+   {
+    "pin": "uo[1]",
+    "signal": "active_ch1"
+   },
+   {
+    "pin": "uo[2]",
+    "signal": "active_ch2"
+   },
+   {
+    "pin": "uo[3]",
+    "signal": "active_ch3"
+   },
+   {
+    "pin": "uo[4]",
+    "signal": "window_toggle"
+   },
+   {
+    "pin": "uo[5]",
+    "signal": "any_active"
+   },
+   {
+    "pin": "uo[6]",
+    "signal": "frame_toggle"
+   },
+   {
+    "pin": "uo[7]",
+    "signal": "spi_error"
+   },
+   {
+    "pin": "uio[0]",
+    "signal": "host_miso"
+   }
+  ],
+  "status": "Verified RTL and signed-off GDS",
+  "statusNote": "GDS hardened and signed off; not fabricated",
+  "silicon": {
+   "process": "SkyWater SKY130 (130 nm)",
+   "pdk": "sky130A",
+   "tiles": "2x2",
+   "die_um": [
+    334.88,
+    225.76
+   ],
+   "cells": 4129,
+   "utilization": 60.1,
+   "clock_mhz": 25,
+   "power_mw": 1.582,
+   "power_note": "post-layout OpenROAD estimate, default activity, nominal corner; not measured silicon",
+   "top": "tt_um_sascab_myofeat"
+  },
+  "signoff": {
+   "clean": true,
+   "corners": 9,
+   "setup_ns": 24.81,
+   "setup_corner": "max_ss_100C_1v60",
+   "hold_ns": 0.27,
+   "hold_corner": "max_ff_n40C_1v95",
+   "gl": "PASS (1/1)",
+   "sdf": [
+    {
+     "corner": "nom_ss_100C_1v60",
+     "result": "PASS",
+     "tests": "1/1 pass, 0 fail"
+    },
+    {
+     "corner": "nom_ff_n40C_1v95",
+     "result": "PASS",
+     "tests": "1/1 pass, 0 fail"
+    }
+   ]
+  },
+  "verification": {
+   "lint": "Verilator `-Wall` lint clean",
+   "simulation": "9/9 pass (4 bit-exact core, 4 system, 1 TT CI)",
+   "formal": "k-induction proof of engine invariants (mutation-checked)",
+   "suites": [
+    "core",
+    "system"
+   ],
+   "proofs": [
+    "mf_core_props.sby"
+   ]
+  },
+  "gds": {
+   "pdk": "sky130A",
+   "die_um": [
+    334.88,
+    225.76
+   ],
+   "bytes": 5277244
+  },
+  "datasheet": "/datasheets/SC-H04-datasheet.pdf"
+ },
+ {
+  "id": "SC-H05",
+  "slug": "sc-h05-bioclean",
+  "name": "BioClean",
+  "division": "Healthcare",
+  "tagline": "Programmable ECG/EEG biquad conditioner that sits between an ADS1292R and the host or BioRLE-1.",
+  "summary": "BioClean is a three-stage biquad cascade that removes baseline wander, mains interference and high-frequency noise from ECG or EEG samples in hardware. It sits between an ADS1292R front end and a host MCU or BioRLE-1. Running the filters in logic frees the MCU and makes the result deterministic, and cleaner input improves BioRLE-1 compression.",
+  "features": [
+   "3 Direct Form I biquad stages, Q2.14 coefficients in [-2, 2), 16-bit states, 34-bit accumulator, 16-bit saturating output",
+   "Default coefficients for 500 SPS: 0.5 Hz Butterworth high-pass, 60 Hz notch (Q = 30), 40 Hz Butterworth low-pass",
+   "Coefficients programmable over SPI (written only while the engine is idle); per-stage bypass",
+   "One bit-serial multiplier, 264 cycles per sample, up to about 90 kSPS at 25 MHz",
+   "Counters for saturation events and samples dropped while busy",
+   "Bit-exact with the model; 60 Hz attenuation of 56.6 dB on MIT-BIH record 100 with added interference"
+  ],
+  "applications": [
+   "ECG patches and Holter monitors",
+   "Wearable EEG headsets",
+   "Pre-processing ahead of BioRLE-1 compression"
+  ],
+  "customers": [
+   "Wearable biopotential device OEMs",
+   "ECG patch and Holter makers",
+   "Teams licensing DSP IP for biopotential front ends"
+  ],
+  "interfaces": [
+   "ADS1292R 72-bit frame input (CH1 or CH2 by pin; top 16 bits of the 24-bit code)",
+   "Host SPI slave, mode 0, 16-bit frame (R/W bit + 7-bit address, then data)",
+   "Pins: drdy_toggle, spi_error, busy, saturated (sticky), filtered sample bits 12-15"
+  ],
+  "companions": [
+   "TI ADS1292R",
+   "BioRLE-1",
+   "Host MCU"
+  ],
+  "replaces": "Baseline, mains and high-frequency filtering run as MCU firmware.",
+  "limitations": [
+   "Default coefficients are for 500 SPS; other sample rates need reprogrammed coefficients",
+   "Samples arriving while the engine is busy are dropped and counted",
+   "Does not perform decimation or signal-quality indexing"
+  ],
+  "regulatory": "Sold as a component; the device maker owns the medical-device regulatory submission.",
+  "fto": "not screened",
+  "versions": [],
+  "pinout": [
+   {
+    "pin": "ui[0]",
+    "signal": "ads_dout"
+   },
+   {
+    "pin": "ui[1]",
+    "signal": "ads_sclk"
+   },
+   {
+    "pin": "ui[2]",
+    "signal": "ads_cs_n"
+   },
+   {
+    "pin": "ui[3]",
+    "signal": "host_sck"
+   },
+   {
+    "pin": "ui[4]",
+    "signal": "host_mosi"
+   },
+   {
+    "pin": "ui[5]",
+    "signal": "host_cs_n"
+   },
+   {
+    "pin": "ui[6]",
+    "signal": "channel_sel"
+   },
+   {
+    "pin": "uo[0]",
+    "signal": "drdy_toggle"
+   },
+   {
+    "pin": "uo[1]",
+    "signal": "spi_error"
+   },
+   {
+    "pin": "uo[2]",
+    "signal": "busy"
+   },
+   {
+    "pin": "uo[3]",
+    "signal": "saturated"
+   },
+   {
+    "pin": "uo[4]",
+    "signal": "y_bit12"
+   },
+   {
+    "pin": "uo[5]",
+    "signal": "y_bit13"
+   },
+   {
+    "pin": "uo[6]",
+    "signal": "y_bit14"
+   },
+   {
+    "pin": "uo[7]",
+    "signal": "y_bit15"
+   },
+   {
+    "pin": "uio[0]",
+    "signal": "host_miso"
+   }
+  ],
+  "status": "Verified RTL and signed-off GDS",
+  "statusNote": "GDS hardened and signed off; not fabricated",
+  "silicon": {
+   "process": "IHP SG13G2 (130 nm SiGe BiCMOS, CMOS logic)",
+   "pdk": "ihp-sg13g2",
+   "tiles": "2x2",
+   "die_um": [
+    419.52,
+    313.74
+   ],
+   "cells": 5719,
+   "utilization": 70,
+   "clock_mhz": 25,
+   "power_mw": 1.871,
+   "power_note": "post-layout OpenROAD estimate, default activity, nominal corner; not measured silicon",
+   "top": "tt_um_sascab_bioclean"
+  },
+  "signoff": {
+   "clean": true,
+   "corners": 3,
+   "setup_ns": 33.72,
+   "setup_corner": "nom_slow_1p08V_125C",
+   "hold_ns": 0.18,
+   "hold_corner": "nom_fast_1p32V_m40C",
+   "gl": "PASS (1/1)",
+   "sdf": [
+    {
+     "corner": "nom_slow_1p08V_125C",
+     "result": "PASS",
+     "tests": "1/1 pass, 0 fail"
+    },
+    {
+     "corner": "nom_fast_1p32V_m40C",
+     "result": "PASS",
+     "tests": "1/1 pass, 0 fail"
+    }
+   ]
+  },
+  "verification": {
+   "lint": "Verilator `-Wall` lint clean",
+   "simulation": "7/7 pass (4 core bit-exact incl. MIT-BIH + 60 Hz, 2 system, 1 TT CI)",
+   "formal": "k-induction (sequencer legality, bypass identity), mutation-checked",
+   "suites": [
+    "core",
+    "system"
+   ],
+   "proofs": [
+    "bc_core_props.sby"
+   ]
+  },
+  "gds": {
+   "pdk": "ihp-sg13g2",
+   "die_um": [
+    419.52,
+    313.74
+   ],
+   "bytes": 5705248
+  },
+  "datasheet": "/datasheets/SC-H05-datasheet.pdf"
+ },
+ {
+  "id": "SC-H06",
+  "slug": "sc-h06-synchub",
+  "name": "SyncHub",
+  "division": "Healthcare",
+  "tagline": "Synchronous 4 x ADS1292R frame assembler with timestamps and integrity checks.",
+  "summary": "SyncHub reads four ADS1292R front ends at the same instant and emits one UART stream of 8-channel, 24-bit frames with a timestamp, sequence number and CRC. Multi-channel EEG, ECG and polysomnography products use it to prove simultaneous sampling and that no sample was lost, instead of building FPGA glue logic or MCU firmware.",
+  "features": [
+   "4 AFEs, 8 channels of 24-bit samples read together over a shared SPI mode 1 bus (default 3.125 MHz SCLK)",
+   "32-bit microsecond timestamp latched at the AFE 0 DRDY falling edge; sync-error bit if another DRDY falls outside the SKEW window (default 2 us)",
+   "Per-AFE header check (status header must start with 0xC)",
+   "34-byte UART frame at 921,600 baud (369 us): A5 5A sync, sequence, timestamp, error bits, samples, CRC-16/CCITT-FALSE",
+   "Overrun counted when a DRDY arrives during a frame; sequence number still advances",
+   "Sticky error flags cleared by command 0xC1; configuration registers lockable"
+  ],
+  "applications": [
+   "Research EEG systems",
+   "12-lead ECG",
+   "Polysomnography"
+  ],
+  "customers": [
+   "Research EEG and biosignal instrument makers",
+   "Multi-lead ECG device OEMs",
+   "Sleep-study equipment makers"
+  ],
+  "interfaces": [
+   "AFE side: shared SCLK and CS, four DOUT and four DRDY inputs, START output, SPI mode 1",
+   "UART 921,600 bps (8N1), divisor configurable",
+   "Host SPI slave, mode 0, 16-bit frame (R/W bit + 7-bit address, then data)"
+  ],
+  "companions": [
+   "TI ADS1292R (4 devices)",
+   "Host MCU or UART receiver"
+  ],
+  "replaces": "FPGA glue logic or MCU firmware that assembles frames from several AFEs.",
+  "limitations": [
+   "L1 supports ADS1292R frame sizes only; ADS1294/1298 sizes, AFE register passthrough and SPI-slave output are L2 items",
+   "Output is UART only in this release",
+   "Detects and reports sync, header and overrun errors; it does not recover lost samples"
+  ],
+  "regulatory": "Sold as a component; the device maker owns the medical-device regulatory submission.",
+  "fto": "not screened",
+  "versions": [],
+  "pinout": [
+   {
+    "pin": "ui[0]",
+    "signal": "afe0_dout"
+   },
+   {
+    "pin": "ui[1]",
+    "signal": "afe1_dout"
+   },
+   {
+    "pin": "ui[2]",
+    "signal": "afe2_dout"
+   },
+   {
+    "pin": "ui[3]",
+    "signal": "afe3_dout"
+   },
+   {
+    "pin": "ui[4]",
+    "signal": "afe0_drdy_n"
+   },
+   {
+    "pin": "ui[5]",
+    "signal": "afe1_drdy_n"
+   },
+   {
+    "pin": "ui[6]",
+    "signal": "afe2_drdy_n"
+   },
+   {
+    "pin": "ui[7]",
+    "signal": "afe3_drdy_n"
+   },
+   {
+    "pin": "uo[0]",
+    "signal": "afe_sclk"
+   },
+   {
+    "pin": "uo[1]",
+    "signal": "afe_cs_n"
+   },
+   {
+    "pin": "uo[2]",
+    "signal": "uart_tx"
+   },
+   {
+    "pin": "uo[3]",
+    "signal": "afe_start"
+   },
+   {
+    "pin": "uo[4]",
+    "signal": "frame_toggle"
+   },
+   {
+    "pin": "uo[5]",
+    "signal": "sync_error"
+   },
+   {
+    "pin": "uo[6]",
+    "signal": "header_error"
+   },
+   {
+    "pin": "uo[7]",
+    "signal": "overrun"
+   },
+   {
+    "pin": "uio[0]",
+    "signal": "host_sck"
+   },
+   {
+    "pin": "uio[1]",
+    "signal": "host_mosi"
+   },
+   {
+    "pin": "uio[2]",
+    "signal": "host_cs_n"
+   },
+   {
+    "pin": "uio[3]",
+    "signal": "host_miso"
+   }
+  ],
+  "status": "Verified RTL and signed-off GDS",
+  "statusNote": "GDS hardened and signed off; not fabricated",
+  "silicon": {
+   "process": "SkyWater SKY130 (130 nm)",
+   "pdk": "sky130A",
+   "tiles": "2x2",
+   "die_um": [
+    334.88,
+    225.76
+   ],
+   "cells": 3747,
+   "utilization": 49.2,
+   "clock_mhz": 25,
+   "power_mw": 1.663,
+   "power_note": "post-layout OpenROAD estimate, default activity, nominal corner; not measured silicon",
+   "top": "tt_um_sascab_synchub"
+  },
+  "signoff": {
+   "clean": true,
+   "corners": 9,
+   "setup_ns": 27.21,
+   "setup_corner": "max_ss_100C_1v60",
+   "hold_ns": 0.26,
+   "hold_corner": "max_ff_n40C_1v95",
+   "gl": "PASS (1/1)",
+   "sdf": [
+    {
+     "corner": "nom_ss_100C_1v60",
+     "result": "PASS",
+     "tests": "1/1 pass, 0 fail"
+    },
+    {
+     "corner": "nom_ff_n40C_1v95",
+     "result": "PASS",
+     "tests": "1/1 pass, 0 fail"
+    }
+   ]
+  },
+  "verification": {
+   "lint": "Verilator `-Wall` lint clean",
+   "simulation": "5/5 pass (4 system byte-exact frames, 1 TT CI)",
+   "formal": "k-induction of sequencer/SPI bus invariants (mutation-checked)",
+   "suites": [
+    "system"
+   ],
+   "proofs": [
+    "sh_core_props.sby"
+   ]
+  },
+  "gds": {
+   "pdk": "sky130A",
+   "die_um": [
+    334.88,
+    225.76
+   ],
+   "bytes": 5010978
+  },
+  "datasheet": "/datasheets/SC-H06-datasheet.pdf"
+ },
+ {
+  "id": "SC-H07",
+  "slug": "sc-h07-pulseguard",
+  "name": "PulseGuard",
+  "division": "Healthcare",
+  "tagline": "Fixed-logic safety supervisor that stops an infusion or insulin pump motor on a fault.",
+  "summary": "PulseGuard is an independent hardware supervisor for infusion and insulin pumps. It watches the motor step stream and a keyed watchdog and drops motor_enable at once on the first fault. It replaces a second protective MCU, so no separately validated firmware is needed.",
+  "features": [
+   "Seven latched fault codes: early watchdog kick, late watchdog, over-rate, over-dose, command mismatch, door open, bad key",
+   "Keyed watchdog (0x55, 0xAA) with default window 50-200 ms",
+   "Over-rate limit (default 100 steps per 1000 ms) and hourly dose limit (default 20,000 steps per 3,600 s)",
+   "Cross-check of delivered versus commanded steps at the end of each window (default tolerance 2)",
+   "Keyed clear sequence (0x3C, 0xC3), refused while the door is open; limits lockable until reset",
+   "500 Hz alarm square wave while faulted; formally proven motor_en == arm && !fault"
+  ],
+  "applications": [
+   "Insulin pumps",
+   "Infusion pumps",
+   "Other motor-driven drug delivery devices"
+  ],
+  "customers": [
+   "Infusion and insulin pump OEMs",
+   "Pump design houses",
+   "Contract manufacturers of drug-delivery devices"
+  ],
+  "interfaces": [
+   "Host SPI slave, mode 0 (configuration, watchdog kick, commanded step count, status)",
+   "Inputs: motor step, motor direction, door switch",
+   "Outputs: motor_enable, alarm tone"
+  ],
+  "companions": [
+   "Pump motor driver or stepper driver",
+   "Door sensor",
+   "Host MCU"
+  ],
+  "replaces": "A second MCU running its own firmware as the protective system, validated separately.",
+  "limitations": [
+   "Counts forward steps only (motor_dir = 0)",
+   "Dual-channel step encoders and an occlusion pressure comparator are L2 items, not in this release",
+   "The IEC 62304 safety case package is not included at L1"
+  ],
+  "regulatory": "The spec cites IEC 60601-2-24; the IEC 62304 safety case package is an L2 item, and the device maker owns the regulatory submission.",
+  "fto": "not screened",
+  "versions": [],
+  "pinout": [
+   {
+    "pin": "ui[0]",
+    "signal": "motor_step"
+   },
+   {
+    "pin": "ui[1]",
+    "signal": "motor_dir"
+   },
+   {
+    "pin": "ui[2]",
+    "signal": "door_open"
+   },
+   {
+    "pin": "ui[3]",
+    "signal": "host_sck"
+   },
+   {
+    "pin": "ui[4]",
+    "signal": "host_mosi"
+   },
+   {
+    "pin": "ui[5]",
+    "signal": "host_cs_n"
+   },
+   {
+    "pin": "uo[0]",
+    "signal": "motor_enable"
+   },
+   {
+    "pin": "uo[1]",
+    "signal": "alarm_tone"
+   },
+   {
+    "pin": "uo[2]",
+    "signal": "fault"
+   },
+   {
+    "pin": "uo[3]",
+    "signal": "door_status"
+   },
+   {
+    "pin": "uo[4]",
+    "signal": "fault_code0"
+   },
+   {
+    "pin": "uo[5]",
+    "signal": "fault_code1"
+   },
+   {
+    "pin": "uo[6]",
+    "signal": "fault_code2"
+   },
+   {
+    "pin": "uo[7]",
+    "signal": "armed"
+   },
+   {
+    "pin": "uio[0]",
+    "signal": "host_miso"
+   }
+  ],
+  "status": "Verified RTL and signed-off GDS",
+  "statusNote": "GDS hardened and signed off; not fabricated",
+  "silicon": {
+   "process": "GlobalFoundries GF180MCU (180 nm)",
+   "pdk": "gf180mcuD",
+   "tiles": "1x2",
+   "die_um": [
+    346.64,
+    325.36
+   ],
+   "cells": 3000,
+   "utilization": 58,
+   "clock_mhz": 25,
+   "power_mw": 4.278,
+   "power_note": "post-layout OpenROAD estimate, default activity, nominal corner; not measured silicon",
+   "top": "tt_um_sascab_pulseguard"
+  },
+  "signoff": {
+   "clean": true,
+   "corners": 9,
+   "setup_ns": 11.65,
+   "setup_corner": "max_ss_125C_3v00",
+   "hold_ns": 0.68,
+   "hold_corner": "max_ff_n40C_3v60",
+   "gl": "PASS (1/1)",
+   "sdf": [
+    {
+     "corner": "nom_ss_125C_3v00",
+     "result": "PASS",
+     "tests": "1/1 pass, 0 fail"
+    },
+    {
+     "corner": "nom_ff_n40C_3v60",
+     "result": "PASS",
+     "tests": "1/1 pass, 0 fail"
+    }
+   ]
+  },
+  "verification": {
+   "lint": "Verilator `-Wall` lint clean",
+   "simulation": "8/8 pass (7 system, 1 TT CI)",
+   "formal": "k-induction of the safety properties (mutation-checked)",
+   "suites": [
+    "system"
+   ],
+   "proofs": [
+    "pg_core_props.sby"
+   ]
+  },
+  "gds": {
+   "pdk": "gf180mcuD",
+   "die_um": [
+    346.64,
+    325.36
+   ],
+   "bytes": 2112088
+  },
+  "datasheet": "/datasheets/SC-H07-datasheet.pdf"
+ },
+ {
+  "id": "SC-H08",
+  "slug": "sc-h08-ppg-ratio-engine",
+  "name": "PPG Ratio Engine",
+  "division": "Healthcare",
+  "tagline": "PPG heart rate and red/IR ratio of ratios for pulse-oximeter and wearable makers.",
+  "summary": "The PPG Ratio Engine takes red and IR samples from an optical AFE and computes heart rate, AC/DC pulsatility per channel and the red/IR ratio of ratios R per beat. It does not map R to oxygen saturation, so the device maker applies its own sensor calibration. It offloads beat-by-beat arithmetic from the MCU.",
+  "features": [
+   "16-bit unsigned red and IR sample pairs written over host SPI; sample rate set in a register (default 100 SPS)",
+   "Per-channel DC estimate (24-bit, 8 fractional bits) and AC by DC removal plus first-order low-pass",
+   "Adaptive-threshold beat detector with refractory period on the IR channel",
+   "Per-beat outputs: R (Q8.8), AC/DC pulsatility red and IR (Q0.16), heart rate (max 255 bpm), average interval",
+   "Three threshold flags: clip, low pulsatility, irregular interval; plus overrun flag",
+   "About 80 clock cycles per beat on one 32/16 restoring divider; samples arriving while busy are dropped and flagged"
+  ],
+  "applications": [
+   "Pulse oximeters",
+   "Wearable heart-rate and SpO2 sensors",
+   "Optical sensor hubs"
+  ],
+  "customers": [
+   "Wearable device OEMs",
+   "Pulse-oximetry OEMs",
+   "Optical sensor module makers"
+  ],
+  "interfaces": [
+   "Host SPI slave, mode 0, 16-bit frame (R/W bit + 7-bit address, then data)",
+   "Pins: beat toggle, ready, clip, low pulsatility, irregular, overrun, busy"
+  ],
+  "companions": [
+   "External optical (PPG) analog front end",
+   "Host MCU"
+  ],
+  "replaces": "PPG heart-rate and ratio calculation in MCU firmware or a sensor hub such as the ADI MAX32664.",
+  "limitations": [
+   "Does not compute SpO2; no calibration curve on chip",
+   "No composite signal-quality index and no motion reference",
+   "The spec calls for a formal FTO by a patent attorney before licensing to medical OEMs",
+   "Name is a working name; the earlier name PhotoPulse is on hold pending a trademark search"
+  ],
+  "regulatory": "Positioned as a signal-processing component; the end-device maker owns calibration and clearance (FDA/COFEPRIS rules apply to a marketed heart-rate or SpO2 output).",
+  "fto": "yellow",
+  "versions": [],
+  "pinout": [
+   {
+    "pin": "ui[1]",
+    "signal": "host_sck"
+   },
+   {
+    "pin": "ui[2]",
+    "signal": "host_mosi"
+   },
+   {
+    "pin": "ui[3]",
+    "signal": "host_cs_n"
+   },
+   {
+    "pin": "uo[0]",
+    "signal": "beat_toggle"
+   },
+   {
+    "pin": "uo[1]",
+    "signal": "result_ready"
+   },
+   {
+    "pin": "uo[2]",
+    "signal": "clip"
+   },
+   {
+    "pin": "uo[3]",
+    "signal": "low_pulsatility"
+   },
+   {
+    "pin": "uo[4]",
+    "signal": "irregular_interval"
+   },
+   {
+    "pin": "uo[5]",
+    "signal": "overrun"
+   },
+   {
+    "pin": "uo[6]",
+    "signal": "busy"
+   },
+   {
+    "pin": "uio[0]",
+    "signal": "host_miso"
+   }
+  ],
+  "status": "Verified RTL and signed-off GDS",
+  "statusNote": "GDS hardened and signed off; not fabricated",
+  "silicon": {
+   "process": "IHP SG13G2 (130 nm SiGe BiCMOS, CMOS logic)",
+   "pdk": "ihp-sg13g2",
+   "tiles": "2x2",
+   "die_um": [
+    419.52,
+    313.74
+   ],
+   "cells": 7215,
+   "utilization": 78.5,
+   "clock_mhz": 25,
+   "power_mw": 1.195,
+   "power_note": "post-layout OpenROAD estimate, default activity, nominal corner; not measured silicon",
+   "top": "tt_um_sascab_ppg"
+  },
+  "signoff": {
+   "clean": true,
+   "corners": 3,
+   "setup_ns": 27.64,
+   "setup_corner": "nom_slow_1p08V_125C",
+   "hold_ns": 0.17,
+   "hold_corner": "nom_fast_1p32V_m40C",
+   "gl": "PASS (1/1)",
+   "sdf": [
+    {
+     "corner": "nom_slow_1p08V_125C",
+     "result": "PASS",
+     "tests": "1/1 pass, 0 fail"
+    },
+    {
+     "corner": "nom_fast_1p32V_m40C",
+     "result": "PASS",
+     "tests": "1/1 pass, 0 fail"
+    }
+   ]
+  },
+  "verification": {
+   "lint": "Verilator `-Wall` lint clean",
+   "simulation": "6/6 pass (4 core bit-exact, 1 system over SPI, 1 TT CI)",
+   "formal": "k-induction of control and divider properties (2 mutations caught)",
+   "suites": [
+    "core",
+    "system"
+   ],
+   "proofs": [
+    "pc_core_props.sby"
+   ]
+  },
+  "gds": {
+   "pdk": "ihp-sg13g2",
+   "die_um": [
+    419.52,
+    313.74
+   ],
+   "bytes": 6062368
+  },
+  "datasheet": "/datasheets/SC-H08-datasheet.pdf"
+ },
+ {
+  "id": "SC-H09",
+  "slug": "sc-h09-stethopdm",
+  "name": "StethoPDM",
+  "division": "Healthcare",
+  "tagline": "PDM microphone front end that streams clean 16-bit audio over one UART line for stethoscopes.",
+  "summary": "StethoPDM turns the 1-3 MHz bitstream of a PDM MEMS microphone into 8-16 kHz audio in fixed logic and sends it on a single UART line. A BLE module or USB bridge can forward the stream directly. Digital stethoscope and auscultation patch makers avoid an MCU PDM peripheral or an audio codec.",
+  "features": [
+   "PDM clock output 25 MHz / (2*DIV), default 1.04 MHz; selectable capture phase",
+   "4th-order CIC decimator with decimation 2^DEC (DEC 4-7), 16-bit saturated output",
+   "DC-blocking filter (default about 5 Hz at 8.1 kHz), can be bypassed",
+   "Gain by 0-7 bit left shift with saturation and a clip flag",
+   "UART frame per sample (A5, high byte, low byte; 8N1, default 921,600 bps); dropped samples counted",
+   "Peak meter, level bar outputs and lockable configuration; 1 kHz -6 dBFS tone measured at 16,456 LSB in test"
+  ],
+  "applications": [
+   "Digital stethoscopes",
+   "Auscultation patches",
+   "Heart and lung sound capture devices"
+  ],
+  "customers": [
+   "Digital stethoscope makers",
+   "Auscultation wearable startups",
+   "Medical audio device OEMs"
+  ],
+  "interfaces": [
+   "PDM clock out and PDM data in",
+   "UART output, 8N1, divisor of 8 or more (default 27)",
+   "Host SPI slave, mode 0 (configuration, snapshot, counters)"
+  ],
+  "companions": [
+   "PDM MEMS microphone",
+   "BLE module or USB bridge",
+   "Host MCU"
+  ],
+  "replaces": "An MCU PDM peripheral or an audio codec.",
+  "limitations": [
+   "Mono output only; stereo, I2S output, heart/lung band-select filters and S1/S2 envelope detection are L2 items",
+   "A new sample arriving while a UART frame is still being sent is dropped and counted",
+   "Does not interpret the sound; it only conditions and streams audio"
+  ],
+  "regulatory": "Sold as a component; the device maker owns the medical-device regulatory submission.",
+  "fto": "not screened",
+  "versions": [],
+  "pinout": [
+   {
+    "pin": "ui[0]",
+    "signal": "pdm_data"
+   },
+   {
+    "pin": "ui[1]",
+    "signal": "host_sck"
+   },
+   {
+    "pin": "ui[2]",
+    "signal": "host_mosi"
+   },
+   {
+    "pin": "ui[3]",
+    "signal": "host_cs_n"
+   },
+   {
+    "pin": "uo[0]",
+    "signal": "pdm_clk"
+   },
+   {
+    "pin": "uo[1]",
+    "signal": "uart_tx"
+   },
+   {
+    "pin": "uo[2]",
+    "signal": "sample_toggle"
+   },
+   {
+    "pin": "uo[3]",
+    "signal": "clip"
+   },
+   {
+    "pin": "uo[4]",
+    "signal": "level_bar0"
+   },
+   {
+    "pin": "uo[5]",
+    "signal": "level_bar1"
+   },
+   {
+    "pin": "uo[6]",
+    "signal": "level_bar2"
+   },
+   {
+    "pin": "uo[7]",
+    "signal": "level_bar3"
+   },
+   {
+    "pin": "uio[0]",
+    "signal": "host_miso"
+   }
+  ],
+  "status": "Verified RTL and signed-off GDS",
+  "statusNote": "GDS hardened and signed off; not fabricated",
+  "silicon": {
+   "process": "SkyWater SKY130 (130 nm)",
+   "pdk": "sky130A",
+   "tiles": "2x2",
+   "die_um": [
+    334.88,
+    225.76
+   ],
+   "cells": 4853,
+   "utilization": 65.2,
+   "clock_mhz": 25,
+   "power_mw": 1.272,
+   "power_note": "post-layout OpenROAD estimate, default activity, nominal corner; not measured silicon",
+   "top": "tt_um_sascab_stethopdm"
+  },
+  "signoff": {
+   "clean": true,
+   "corners": 9,
+   "setup_ns": 19.02,
+   "setup_corner": "max_ss_100C_1v60",
+   "hold_ns": 0.27,
+   "hold_corner": "max_ff_n40C_1v95",
+   "gl": "PASS (1/1)",
+   "sdf": [
+    {
+     "corner": "nom_ss_100C_1v60",
+     "result": "PASS",
+     "tests": "1/1 pass, 0 fail"
+    },
+    {
+     "corner": "nom_ff_n40C_1v95",
+     "result": "PASS",
+     "tests": "1/1 pass, 0 fail"
+    }
+   ]
+  },
+  "verification": {
+   "lint": "Verilator `-Wall` lint clean",
+   "simulation": "8/8 pass (4 core bit-exact, 3 system, 1 TT CI)",
+   "formal": "k-induction of capture/decimation properties (mutation-checked)",
+   "suites": [
+    "core",
+    "system"
+   ],
+   "proofs": [
+    "sp_core_props.sby"
+   ]
+  },
+  "gds": {
+   "pdk": "sky130A",
+   "die_um": [
+    334.88,
+    225.76
+   ],
+   "bytes": 5271479
+  },
+  "datasheet": "/datasheets/SC-H09-datasheet.pdf"
+ },
+ {
+  "id": "SC-H10",
+  "slug": "sc-h10-spiketrig",
+  "name": "SpikeTrig",
+  "division": "Healthcare",
+  "tagline": "EEG line-length event trigger that wakes the MCU only when a spike or seizure burst appears.",
+  "summary": "SpikeTrig computes the EEG line-length feature (running sum of absolute sample differences) in fixed logic next to the AFE and compares it with an adaptive baseline. The host MCU can sleep until the trigger pin fires. It targets event marking and closed-loop neurostimulation.",
+  "features": [
+   "Fast line length and slow baseline, both exponential averages with programmable shifts (SF 1-8, SS 4-12)",
+   "Threshold test as a baseline ratio K (Q4.4) plus an absolute floor; baseline can freeze while above threshold",
+   "HOLD consecutive samples above threshold and a refractory window before an event fires",
+   "Trigger pin held for TRIGLEN samples; event counter and 24-bit sample index of the last event",
+   "12 clock cycles of latency per sample; warm-up of 2^SS samples before triggering",
+   "Bit-exact with the model; in test, no false triggers on 2,500 background samples"
+  ],
+  "applications": [
+   "Ambulatory EEG event marking",
+   "Seizure-onset detection front end",
+   "Closed-loop neurostimulation triggers"
+  ],
+  "customers": [
+   "Ambulatory EEG device makers",
+   "Neurostimulation device OEMs",
+   "Research EEG instrument makers"
+  ],
+  "interfaces": [
+   "ADS1292R frame input",
+   "Host SPI slave, mode 0 (configuration lockable until reset, snapshot registers)",
+   "Pins: trigger and event toggle"
+  ],
+  "companions": [
+   "TI ADS1292R",
+   "Host MCU"
+  ],
+  "replaces": "Line-length or spike detection in MCU firmware that keeps the MCU awake.",
+  "limitations": [
+   "Single-channel trigger; multi-channel voting, pre-trigger sample buffer and NEO feature are L2 items",
+   "Threshold trigger only; it is not a seizure classifier",
+   "The market file advises keeping the design to a simple threshold trigger for IP reasons"
+  ],
+  "regulatory": "Sold as a component; the device maker owns the medical-device regulatory submission.",
+  "fto": "not screened",
+  "versions": [],
+  "pinout": [
+   {
+    "pin": "ui[0]",
+    "signal": "ads_dout"
+   },
+   {
+    "pin": "ui[1]",
+    "signal": "ads_sclk"
+   },
+   {
+    "pin": "ui[2]",
+    "signal": "ads_cs_n"
+   },
+   {
+    "pin": "ui[3]",
+    "signal": "host_sck"
+   },
+   {
+    "pin": "ui[4]",
+    "signal": "host_mosi"
+   },
+   {
+    "pin": "ui[5]",
+    "signal": "host_cs_n"
+   },
+   {
+    "pin": "ui[6]",
+    "signal": "channel_sel"
+   },
+   {
+    "pin": "uo[0]",
+    "signal": "trigger"
+   },
+   {
+    "pin": "uo[1]",
+    "signal": "event_toggle"
+   },
+   {
+    "pin": "uo[2]",
+    "signal": "above_threshold"
+   },
+   {
+    "pin": "uo[3]",
+    "signal": "warm_done"
+   },
+   {
+    "pin": "uo[4]",
+    "signal": "frame_active"
+   },
+   {
+    "pin": "uo[5]",
+    "signal": "spi_error"
+   },
+   {
+    "pin": "uio[0]",
+    "signal": "host_miso"
+   }
+  ],
+  "status": "Verified RTL and signed-off GDS",
+  "statusNote": "GDS hardened and signed off; not fabricated",
+  "silicon": {
+   "process": "IHP SG13G2 (130 nm SiGe BiCMOS, CMOS logic)",
+   "pdk": "ihp-sg13g2",
+   "tiles": "2x2",
+   "die_um": [
+    419.52,
+    313.74
+   ],
+   "cells": 4597,
+   "utilization": 53.2,
+   "clock_mhz": 25,
+   "power_mw": 1.005,
+   "power_note": "post-layout OpenROAD estimate, default activity, nominal corner; not measured silicon",
+   "top": "tt_um_sascab_spiketrig"
+  },
+  "signoff": {
+   "clean": true,
+   "corners": 3,
+   "setup_ns": 32.2,
+   "setup_corner": "nom_slow_1p08V_125C",
+   "hold_ns": 0.18,
+   "hold_corner": "nom_fast_1p32V_m40C",
+   "gl": "PASS (1/1)",
+   "sdf": [
+    {
+     "corner": "nom_slow_1p08V_125C",
+     "result": "PASS",
+     "tests": "1/1 pass, 0 fail"
+    },
+    {
+     "corner": "nom_fast_1p32V_m40C",
+     "result": "PASS",
+     "tests": "1/1 pass, 0 fail"
+    }
+   ]
+  },
+  "verification": {
+   "lint": "Verilator `-Wall` lint clean",
+   "simulation": "7/7 pass (4 core bit-exact, 2 system, 1 TT CI)",
+   "formal": "k-induction of event-gating properties (mutation-checked)",
+   "suites": [
+    "core",
+    "system"
+   ],
+   "proofs": [
+    "st_core_props.sby"
+   ]
+  },
+  "gds": {
+   "pdk": "ihp-sg13g2",
+   "die_um": [
+    419.52,
+    313.74
+   ],
+   "bytes": 5200176
+  },
+  "datasheet": "/datasheets/SC-H10-datasheet.pdf"
+ },
+ {
+  "id": "SC-A01",
+  "slug": "sc-a01-fts-sentinel",
+  "name": "FTS Sentinel",
+  "division": "Aeronautics",
+  "tagline": "Independent hardware failsafe and flight-termination supervisor with no firmware, for UAS makers.",
+  "summary": "FTS Sentinel is a fixed-logic supervisor that watches the flight controller heartbeat, the RC link, geofence, battery and e-stop inputs, and drives motor-kill, parachute-fire and return-to-launch outputs. It sits beside the flight controller and does not share its firmware failure modes. An OEM would use it to give its safety case an independent, deterministic termination path.",
+  "features": [
+   "Heartbeat loss (default 500 ms) triggers termination; RC link loss (default 1 s) triggers a return-to-launch request",
+   "E-stop input is 2-FF synchronized and drives motor_kill within 3 cycles (120 ns at 25 MHz, measured)",
+   "Termination sequence: motor_kill at once, then chute_fire for 500 ms after a 200 ms spin-down delay (defaults); state latched until reset",
+   "Configuration lockable (CTRL[7]); arming requires lock and healthy inputs, and DISARM is refused after termination",
+   "Per-condition action codes (ignore, RTL, terminate) and an RTL-to-terminate escalation timer (default 2 s)",
+   "Formal k-induction proofs: chute never fires while disarmed or with motors running; motor_kill equals terminated"
+  ],
+  "applications": [
+   "BVLOS delivery and inspection drones",
+   "Parachute and flight-termination safety systems",
+   "Enterprise multirotor and fixed-wing UAS",
+   "Independent watchdog boards beside an ArduPilot/PX4 flight controller"
+  ],
+  "customers": [
+   "Commercial and enterprise drone OEMs preparing BVLOS operations",
+   "Parachute and safety-system vendors",
+   "Delivery-drone developers",
+   "Flight-controller and avionics board makers"
+  ],
+  "interfaces": [
+   "Inputs: fc_heartbeat, rc_pwm, geofence_n, batt_crit_n, estop_n",
+   "Outputs: chute_fire, motor_kill, healthy, beacon, armed, rtl_request, terminated, links_ok",
+   "Host SPI mode 0 (16-bit frames, register map with ID 0xA1)"
+  ],
+  "companions": [],
+  "replaces": "Flight-controller firmware failsafes (ArduPilot/PX4) and separate MCU-based watchdog boards, which share failure modes with the flight controller.",
+  "limitations": [
+   "Not DO-178/DO-254 certified; the customer integrates it into their own safety case",
+   "Nothing is driven while disarmed",
+   "Termination state cannot be cleared over SPI; only a reset clears it",
+   "Configuration registers are read-only once locked"
+  ],
+  "regulatory": "Sold as a component; the system integrator owns airworthiness and certification.",
+  "fto": "not screened",
+  "versions": [],
+  "pinout": [
+   {
+    "pin": "ui[0]",
+    "signal": "fc_heartbeat"
+   },
+   {
+    "pin": "ui[1]",
+    "signal": "rc_pwm"
+   },
+   {
+    "pin": "ui[2]",
+    "signal": "geofence_n"
+   },
+   {
+    "pin": "ui[3]",
+    "signal": "batt_crit_n"
+   },
+   {
+    "pin": "ui[4]",
+    "signal": "estop_n"
+   },
+   {
+    "pin": "ui[5]",
+    "signal": "host_sck"
+   },
+   {
+    "pin": "ui[6]",
+    "signal": "host_mosi"
+   },
+   {
+    "pin": "ui[7]",
+    "signal": "host_cs_n"
+   },
+   {
+    "pin": "uo[0]",
+    "signal": "chute_fire"
+   },
+   {
+    "pin": "uo[1]",
+    "signal": "motor_kill"
+   },
+   {
+    "pin": "uo[2]",
+    "signal": "healthy"
+   },
+   {
+    "pin": "uo[3]",
+    "signal": "beacon"
+   },
+   {
+    "pin": "uo[4]",
+    "signal": "armed"
+   },
+   {
+    "pin": "uo[5]",
+    "signal": "rtl_request"
+   },
+   {
+    "pin": "uo[6]",
+    "signal": "terminated"
+   },
+   {
+    "pin": "uo[7]",
+    "signal": "links_ok"
+   },
+   {
+    "pin": "uio[0]",
+    "signal": "host_miso"
+   }
+  ],
+  "status": "Verified RTL and signed-off GDS",
+  "statusNote": "GDS hardened and signed off; not fabricated",
+  "silicon": {
+   "process": "SkyWater SKY130 (130 nm)",
+   "pdk": "sky130A",
+   "tiles": "1x2",
+   "die_um": [
+    161,
+    225.76
+   ],
+   "cells": 1668,
+   "utilization": 44.1,
+   "clock_mhz": 25,
+   "power_mw": 0.508,
+   "power_note": "post-layout OpenROAD estimate, default activity, nominal corner; not measured silicon",
+   "top": "tt_um_sascab_fts_sentinel"
+  },
+  "signoff": {
+   "clean": true,
+   "corners": 9,
+   "setup_ns": 32.32,
+   "setup_corner": "max_ss_100C_1v60",
+   "hold_ns": 0.26,
+   "hold_corner": "min_ff_n40C_1v95",
+   "gl": "PASS (1/1)",
+   "sdf": [
+    {
+     "corner": "nom_ss_100C_1v60",
+     "result": "PASS",
+     "tests": "1/1 pass, 0 fail"
+    },
+    {
+     "corner": "nom_ff_n40C_1v95",
+     "result": "PASS",
+     "tests": "1/1 pass, 0 fail"
+    }
+   ]
+  },
+  "verification": {
+   "lint": "Verilator `-Wall` lint clean",
+   "simulation": "9/9 pass (8 system with invariant monitor, 1 TT CI)",
+   "formal": "k-induction proof of termination safety properties",
+   "suites": [
+    "system"
+   ],
+   "proofs": [
+    "fts_safety_props.sby"
+   ]
+  },
+  "gds": {
+   "pdk": "sky130A",
+   "die_um": [
+    161,
+    225.76
+   ],
+   "bytes": 2409323
+  },
+  "datasheet": "/datasheets/SC-A01-datasheet.pdf"
+ },
+ {
+  "id": "SC-A02",
+  "slug": "sc-a02-mavlink-guard",
+  "name": "MAVLink Guard",
+  "division": "Aeronautics",
+  "tagline": "Inline hardware MAVLink firewall between the radio or companion computer and the flight controller.",
+  "summary": "MAVLink Guard is a bump-in-the-wire filter placed on the uplink in front of the flight controller. It parses frames and checks CRC, system ID, sequence, rate and a message-ID allowlist before any byte of a frame leaves. Because it is not programmable at run time, it gives OEMs a hardware security boundary for cybersecurity assessments.",
+  "features": [
+   "Six ordered checks per frame: incompatibility flags, unsigned frame, system ID, anti-replay sequence window, rate limit (RATE_MAX per 100 ms), message-ID allowlist",
+   "16-entry editable allowlist with message ID and CRC_EXTRA per entry; CRC-16/MCRF4XX verified at frame end",
+   "Header held in a 16-byte FIFO until the verdict; rejected frames are removed completely",
+   "Nine saturating 8-bit counters (PASS, ID, SYS, REPLAY, RATE, UNSIGNED, CRC, GARBAGE, OVERFLOW) and a latched alarm for spoof/replay",
+   "Default 57,600 baud (BAUD_DIV 434 at 25 MHz); downlink is synchronized pass-through",
+   "Configuration lockable; counters can still be cleared when locked"
+  ],
+  "applications": [
+   "Secure telemetry radio links",
+   "Companion-computer to flight-controller isolation",
+   "Defense-adjacent and enterprise UAS",
+   "Cybersecurity evidence for drone assessments"
+  ],
+  "customers": [
+   "Blue UAS component makers",
+   "Enterprise and defense-adjacent drone OEMs",
+   "Secure-radio and datalink vendors"
+  ],
+  "interfaces": [
+   "UART: radio_rx in, fc_tx out (uplink); fc_downlink_in in, radio_downlink_out out",
+   "Host SPI mode 0 (ID 0xA2)",
+   "Status outputs: drop_toggle, pass_toggle, alarm, in_frame, locked, crc_error_toggle"
+  ],
+  "companions": [],
+  "replaces": "MAVLink filtering in software on the flight controller or companion computer, which is itself the attack surface.",
+  "limitations": [
+   "Level 1 does not verify MAVLink 2 signatures (L2 would add a SHA-256 core)",
+   "Does not encrypt; MAVLink signing authenticates but does not encrypt",
+   "A frame with a bad CRC has already been forwarded and is only counted; the flight controller rejects it",
+   "Downlink is unfiltered"
+  ],
+  "regulatory": "Sold as a component; the system integrator owns airworthiness and certification.",
+  "fto": "not screened",
+  "versions": [],
+  "pinout": [
+   {
+    "pin": "ui[0]",
+    "signal": "radio_rx"
+   },
+   {
+    "pin": "ui[1]",
+    "signal": "fc_downlink_in"
+   },
+   {
+    "pin": "ui[3]",
+    "signal": "host_sck"
+   },
+   {
+    "pin": "ui[4]",
+    "signal": "host_mosi"
+   },
+   {
+    "pin": "ui[5]",
+    "signal": "host_cs_n"
+   },
+   {
+    "pin": "uo[0]",
+    "signal": "fc_tx"
+   },
+   {
+    "pin": "uo[1]",
+    "signal": "radio_downlink_out"
+   },
+   {
+    "pin": "uo[2]",
+    "signal": "drop_toggle"
+   },
+   {
+    "pin": "uo[3]",
+    "signal": "pass_toggle"
+   },
+   {
+    "pin": "uo[4]",
+    "signal": "alarm"
+   },
+   {
+    "pin": "uo[5]",
+    "signal": "in_frame"
+   },
+   {
+    "pin": "uo[6]",
+    "signal": "locked"
+   },
+   {
+    "pin": "uo[7]",
+    "signal": "crc_error_toggle"
+   },
+   {
+    "pin": "uio[0]",
+    "signal": "host_miso"
+   }
+  ],
+  "status": "Verified RTL and signed-off GDS",
+  "statusNote": "GDS hardened and signed off; not fabricated",
+  "silicon": {
+   "process": "SkyWater SKY130 (130 nm)",
+   "pdk": "sky130A",
+   "tiles": "2x2",
+   "die_um": [
+    334.88,
+    225.76
+   ],
+   "cells": 5556,
+   "utilization": 85.1,
+   "clock_mhz": 25,
+   "power_mw": 2.223,
+   "power_note": "post-layout OpenROAD estimate, default activity, nominal corner; not measured silicon",
+   "top": "tt_um_sascab_mavlink_guard"
+  },
+  "signoff": {
+   "clean": true,
+   "corners": 9,
+   "setup_ns": 25.76,
+   "setup_corner": "max_ss_100C_1v60",
+   "hold_ns": 0.27,
+   "hold_corner": "max_ff_n40C_1v95",
+   "gl": "PASS (1/1)",
+   "sdf": [
+    {
+     "corner": "nom_ss_100C_1v60",
+     "result": "PASS",
+     "tests": "1/1 pass, 0 fail"
+    },
+    {
+     "corner": "nom_ff_n40C_1v95",
+     "result": "PASS",
+     "tests": "1/1 pass, 0 fail"
+    }
+   ]
+  },
+  "verification": {
+   "lint": "Verilator `-Wall` lint clean",
+   "simulation": "8/8 pass (7 system with pymavlink frames, 1 TT CI)",
+   "formal": "k-induction proof of FIFO hold/drop security invariants",
+   "suites": [
+    "system"
+   ],
+   "proofs": [
+    "mg_guard_props.sby"
+   ]
+  },
+  "gds": {
+   "pdk": "sky130A",
+   "die_um": [
+    334.88,
+    225.76
+   ],
+   "bytes": 5864020
+  },
+  "datasheet": "/datasheets/SC-A02-datasheet.pdf"
+ },
+ {
+  "id": "SC-A03",
+  "slug": "sc-a03-pps-stamp",
+  "name": "PPS-Stamp",
+  "division": "Aeronautics",
+  "tagline": "GNSS-PPS-referenced 4-channel event timestamper with synchronized trigger outputs.",
+  "summary": "PPS-Stamp counts clock cycles between GNSS PPS edges and stamps four event inputs with second and cycle values at 40 ns resolution. It also generates PPS-aligned trigger outputs and keeps counting through GNSS loss. A payload maker uses it to time-tag cameras, LiDAR and IMU sync signals without firmware interrupt load.",
+  "features": [
+   "4 event inputs with per-channel enable and rising/falling edge select; 40 ns resolution at 25 MHz",
+   "8-entry FIFO storing channel (2 b), second (16 b) and cycle (25 b), plus a saturating overflow counter",
+   "Lock requires two consecutive PPS edges with the period within 1/1024 of 25,000,000; holdover starts after 1.25 periods without PPS",
+   "Two trigger outputs rise 4 clocks after the PPS pin edge, with period and width in 10 us units",
+   "Regenerated pps_out (about 7.8 ms wide) continues in holdover",
+   "Host reconstructs time as sec + cyc/period, so clock-frequency error cancels"
+  ],
+  "applications": [
+   "Photogrammetry and LiDAR payload synchronization",
+   "PPK/RTK drone event logging",
+   "Multi-sensor robotics rigs",
+   "Ground-survey equipment"
+  ],
+  "customers": [
+   "Survey, mapping and LiDAR payload makers",
+   "PPK/RTK drone vendors",
+   "Multi-sensor robotics integrators"
+  ],
+  "interfaces": [
+   "Inputs: event_0..3, gnss_pps",
+   "Outputs: trigger_0/1, locked, holdover, fifo_not_empty, pps_out, overflow",
+   "Host SPI mode 0 (ID 0xA3)"
+  ],
+  "companions": [
+   "GNSS receiver providing a 1PPS output"
+  ],
+  "replaces": "MCU timer capture or the GNSS receiver's single event input, with about 1 ms uncertainty and added interrupt load per channel.",
+  "limitations": [
+   "Four channels in Level 1 (L2 would add eight channels, interpolation and I2C/UART readout)",
+   "Stamps are only as accurate as the 25 MHz clock allows (one cycle)",
+   "In holdover, stamps are extrapolated from the last measured period",
+   "FIFO depth is 8; further events are counted as lost"
+  ],
+  "regulatory": "Sold as a component; the system integrator owns airworthiness and certification.",
+  "fto": "not screened",
+  "versions": [],
+  "pinout": [
+   {
+    "pin": "ui[0]",
+    "signal": "event_0"
+   },
+   {
+    "pin": "ui[1]",
+    "signal": "event_1"
+   },
+   {
+    "pin": "ui[2]",
+    "signal": "event_2"
+   },
+   {
+    "pin": "ui[3]",
+    "signal": "event_3"
+   },
+   {
+    "pin": "ui[4]",
+    "signal": "gnss_pps"
+   },
+   {
+    "pin": "ui[5]",
+    "signal": "host_sck"
+   },
+   {
+    "pin": "ui[6]",
+    "signal": "host_mosi"
+   },
+   {
+    "pin": "ui[7]",
+    "signal": "host_cs_n"
+   },
+   {
+    "pin": "uo[0]",
+    "signal": "trigger_0"
+   },
+   {
+    "pin": "uo[1]",
+    "signal": "trigger_1"
+   },
+   {
+    "pin": "uo[2]",
+    "signal": "locked"
+   },
+   {
+    "pin": "uo[3]",
+    "signal": "holdover"
+   },
+   {
+    "pin": "uo[4]",
+    "signal": "fifo_not_empty"
+   },
+   {
+    "pin": "uo[5]",
+    "signal": "pps_out"
+   },
+   {
+    "pin": "uo[6]",
+    "signal": "overflow"
+   },
+   {
+    "pin": "uio[0]",
+    "signal": "host_miso"
+   }
+  ],
+  "status": "Verified RTL and signed-off GDS",
+  "statusNote": "GDS hardened and signed off; not fabricated",
+  "silicon": {
+   "process": "GlobalFoundries GF180MCU (180 nm)",
+   "pdk": "gf180mcuD",
+   "tiles": "2x2",
+   "die_um": [
+    711.2,
+    325.36
+   ],
+   "cells": 5441,
+   "utilization": 50.3,
+   "clock_mhz": 25,
+   "power_mw": 9.086,
+   "power_note": "post-layout OpenROAD estimate, default activity, nominal corner; not measured silicon",
+   "top": "tt_um_sascab_pps_stamp"
+  },
+  "signoff": {
+   "clean": true,
+   "corners": 9,
+   "setup_ns": 7.34,
+   "setup_corner": "max_ss_125C_3v00",
+   "hold_ns": 0.46,
+   "hold_corner": "max_ff_n40C_3v60",
+   "gl": "PASS (1/1)",
+   "sdf": [
+    {
+     "corner": "nom_ss_125C_3v00",
+     "result": "PASS",
+     "tests": "1/1 pass, 0 fail"
+    },
+    {
+     "corner": "nom_ff_n40C_3v60",
+     "result": "PASS",
+     "tests": "1/1 pass, 0 fail"
+    }
+   ]
+  },
+  "verification": {
+   "lint": "Verilator `-Wall` lint clean",
+   "simulation": "7/7 pass (6 system, cycle-exact; 1 TT CI)",
+   "formal": "k-induction of FIFO and time-base invariants (mutation-checked)",
+   "suites": [
+    "system"
+   ],
+   "proofs": [
+    "ps_core_props.sby"
+   ]
+  },
+  "gds": {
+   "pdk": "gf180mcuD",
+   "die_um": [
+    711.2,
+    325.36
+   ],
+   "bytes": 4029745
+  },
+  "datasheet": "/datasheets/SC-A03-datasheet.pdf"
+ },
+ {
+  "id": "SC-A04",
+  "slug": "sc-a04-esc-core",
+  "name": "ESC-Core",
+  "division": "Aeronautics",
+  "tagline": "Sensorless BLDC speed-controller core with DShot input and hardware gate safety.",
+  "summary": "ESC-Core implements DShot decoding, sensorless six-step commutation timing and gate protection in fixed logic. The host sets parameters over SPI and the core drives the six gate outputs. An ESC maker would license it to get cycle-exact commutation and provable dead time without interrupt-driven firmware.",
+  "features": [
+   "DShot decode with configurable threshold and gap (defaults 23 and 80 cycles for DShot600); CRC failures counted and ignored",
+   "Arms after 10 consecutive valid zero-throttle frames; failsafe disarm after FS_MS (default 100 ms) without a valid frame",
+   "Forced startup ramp, then closed-loop back-EMF zero-crossing with 3-sample majority filter and timing advance in 1.875 degree steps",
+   "Duty from throttle at a 1,024-cycle PWM period (24.4 kHz); desync detection within 2T restarts the ramp",
+   "Dead time default 25 cycles (1 us); formal proof of no shoot-through on any leg",
+   "Overcurrent input clears all gates and latches a fault until CMD 0xC1; reverse direction swaps phases B and C"
+  ],
+  "applications": [
+   "Multirotor 4-in-1 and single ESCs",
+   "Heavy-lift and agricultural drone propulsion",
+   "Multi-motor ESC boards"
+  ],
+  "customers": [
+   "ESC makers",
+   "ESC contract manufacturers",
+   "Heavy-lift and agricultural drone vendors"
+  ],
+  "interfaces": [
+   "DShot input",
+   "Host SPI mode 0 (ID 0xA4)",
+   "Six gate outputs and floating-phase comparator inputs",
+   "overcurrent_n input"
+  ],
+  "companions": [
+   "External gate drivers and power MOSFETs",
+   "Back-EMF comparators on the motor phases"
+  ],
+  "replaces": "BLHeli/AM32-class firmware running on small MCUs, where commutation timing jitters with interrupt load.",
+  "limitations": [
+   "Level 1 has no bidirectional DShot telemetry, complementary PWM or current-limit loop",
+   "Sensorless only; no position sensor input",
+   "Low side is static and high side is PWM (no synchronous rectification)",
+   "Gate drivers and MOSFETs are external"
+  ],
+  "regulatory": "Sold as a component; the system integrator owns airworthiness and certification.",
+  "fto": "not screened",
+  "versions": [],
+  "pinout": [
+   {
+    "pin": "ui[0]",
+    "signal": "dshot_in"
+   },
+   {
+    "pin": "ui[1]",
+    "signal": "bemf_cmp_a"
+   },
+   {
+    "pin": "ui[2]",
+    "signal": "bemf_cmp_b"
+   },
+   {
+    "pin": "ui[3]",
+    "signal": "bemf_cmp_c"
+   },
+   {
+    "pin": "ui[4]",
+    "signal": "host_sck"
+   },
+   {
+    "pin": "ui[5]",
+    "signal": "host_mosi"
+   },
+   {
+    "pin": "ui[6]",
+    "signal": "host_cs_n"
+   },
+   {
+    "pin": "ui[7]",
+    "signal": "overcurrent_n"
+   },
+   {
+    "pin": "uo[0]",
+    "signal": "gate_ah"
+   },
+   {
+    "pin": "uo[1]",
+    "signal": "gate_al"
+   },
+   {
+    "pin": "uo[2]",
+    "signal": "gate_bh"
+   },
+   {
+    "pin": "uo[3]",
+    "signal": "gate_bl"
+   },
+   {
+    "pin": "uo[4]",
+    "signal": "gate_ch"
+   },
+   {
+    "pin": "uo[5]",
+    "signal": "gate_cl"
+   },
+   {
+    "pin": "uo[6]",
+    "signal": "closed_loop"
+   },
+   {
+    "pin": "uo[7]",
+    "signal": "commutation_toggle"
+   },
+   {
+    "pin": "uio[0]",
+    "signal": "host_miso"
+   }
+  ],
+  "status": "Verified RTL and signed-off GDS",
+  "statusNote": "GDS hardened and signed off; not fabricated",
+  "silicon": {
+   "process": "GlobalFoundries GF180MCU (180 nm)",
+   "pdk": "gf180mcuD",
+   "tiles": "2x2",
+   "die_um": [
+    711.2,
+    325.36
+   ],
+   "cells": 4823,
+   "utilization": 40.6,
+   "clock_mhz": 25,
+   "power_mw": 5.933,
+   "power_note": "post-layout OpenROAD estimate, default activity, nominal corner; not measured silicon",
+   "top": "tt_um_sascab_esc_core"
+  },
+  "signoff": {
+   "clean": true,
+   "corners": 9,
+   "setup_ns": 3.19,
+   "setup_corner": "max_ss_125C_3v00",
+   "hold_ns": 0.66,
+   "hold_corner": "max_ff_n40C_3v60",
+   "gl": "PASS (1/1)",
+   "sdf": [
+    {
+     "corner": "nom_ss_125C_3v00",
+     "result": "PASS",
+     "tests": "1/1 pass, 0 fail"
+    },
+    {
+     "corner": "nom_ff_n40C_3v60",
+     "result": "PASS",
+     "tests": "1/1 pass, 0 fail"
+    }
+   ]
+  },
+  "verification": {
+   "lint": "Verilator `-Wall` lint clean",
+   "simulation": "6/6 pass (5 system with per-cycle gate monitor, 1 TT CI)",
+   "formal": "k-induction of gate-drive safety (mutation-checked)",
+   "suites": [
+    "system"
+   ],
+   "proofs": [
+    "ec_core_props.sby"
+   ]
+  },
+  "gds": {
+   "pdk": "gf180mcuD",
+   "die_um": [
+    711.2,
+    325.36
+   ],
+   "bytes": 3981578
+  },
+  "datasheet": "/datasheets/SC-A04-datasheet.pdf"
+ },
+ {
+  "id": "SC-A05",
+  "slug": "sc-a05-rid-interlock",
+  "name": "RID Interlock",
+  "division": "Aeronautics",
+  "tagline": "ASTM F3411 Remote ID message engine with a takeoff interlock pin for any BLE or Wi-Fi radio.",
+  "summary": "RID Interlock encodes and schedules ASTM F3411-22a Basic ID, Location, System and Operator ID messages from raw data written by the flight controller, and sends them to a radio over UART. A single arm_ok pin tells the flight controller whether takeoff is allowed. An OEM would use it to keep Remote ID logic and the interlock outside flight-controller firmware.",
+  "features": [
+   "Encodes message types 0, 1, 4 and 5 (protocol version 2) with 25-byte messages and a CRC-16/CCITT frame trailer",
+   "UART frames A5 5A 19 plus message plus CRC at 921,600 baud nominal; slot order Location, Basic ID, Location, System, Location, Operator ID",
+   "Slot time and location-freshness timeout configurable in 10 ms units (defaults 200 ms and 1 s)",
+   "A Location slot is skipped while the host is mid-update, so a torn position is never sent",
+   "arm_ok requires enable, identity lock, passed self-test, GNSS fix, fresh location, time of day, radio ready and no tamper",
+   "Self-test compares the CRC of an all-zero Location message with the known value 0xADCA"
+  ],
+  "applications": [
+   "Remote ID compliance for drones flown in US airspace",
+   "Remote ID retrofit modules",
+   "Takeoff interlock for drones that must not fly without working Remote ID"
+  ],
+  "customers": [
+   "Drone OEMs needing built-in Remote ID",
+   "Remote ID module makers",
+   "Retrofit-module developers"
+  ],
+  "interfaces": [
+   "Host SPI mode 0 (ID 0xA5)",
+   "Radio UART TX (uo0)",
+   "arm_ok, rid_fail, tamper, location-fresh, frame-toggle, self-test and healthy outputs"
+  ],
+  "companions": [
+   "BLE or Wi-Fi radio module that wraps messages in its own advertising format",
+   "GNSS receiver (via the flight controller)"
+  ],
+  "replaces": "ESP32-class MCU firmware (opendroneid) or finished Remote ID modules that mix Remote ID logic with the radio.",
+  "limitations": [
+   "Does not implement F3411 authentication or self-ID messages, or the message pack",
+   "Does not perform BLE or Wi-Fi advertising",
+   "Encodings follow the public opendroneid reference because the ASTM text is paywalled",
+   "Identity fields are locked once written"
+  ],
+  "regulatory": "Targets FAA 14 CFR Part 89 and ASTM F3411-22a / F3586-22; no Declaration of Compliance is implied, and the integrator holds the compliance responsibility.",
+  "fto": "not screened",
+  "versions": [],
+  "pinout": [
+   {
+    "pin": "ui[0]",
+    "signal": "radio_ready"
+   },
+   {
+    "pin": "ui[1]",
+    "signal": "host_sck"
+   },
+   {
+    "pin": "ui[2]",
+    "signal": "host_mosi"
+   },
+   {
+    "pin": "ui[3]",
+    "signal": "host_cs_n"
+   },
+   {
+    "pin": "ui[4]",
+    "signal": "tamper"
+   },
+   {
+    "pin": "uo[0]",
+    "signal": "radio_uart_tx"
+   },
+   {
+    "pin": "uo[1]",
+    "signal": "arm_ok"
+   },
+   {
+    "pin": "uo[2]",
+    "signal": "rid_fail"
+   },
+   {
+    "pin": "uo[3]",
+    "signal": "tamper_latched"
+   },
+   {
+    "pin": "uo[4]",
+    "signal": "location_fresh"
+   },
+   {
+    "pin": "uo[5]",
+    "signal": "frame_toggle"
+   },
+   {
+    "pin": "uo[6]",
+    "signal": "self_test_pass"
+   },
+   {
+    "pin": "uo[7]",
+    "signal": "healthy"
+   },
+   {
+    "pin": "uio[0]",
+    "signal": "host_miso"
+   }
+  ],
+  "status": "Verified RTL and signed-off GDS",
+  "statusNote": "GDS hardened and signed off; not fabricated",
+  "silicon": {
+   "process": "SkyWater SKY130 (130 nm)",
+   "pdk": "sky130A",
+   "tiles": "2x2",
+   "die_um": [
+    334.88,
+    225.76
+   ],
+   "cells": 5681,
+   "utilization": 83.6,
+   "clock_mhz": 25,
+   "power_mw": 1.912,
+   "power_note": "post-layout OpenROAD estimate, default activity, nominal corner; not measured silicon",
+   "top": "tt_um_sascab_rid"
+  },
+  "signoff": {
+   "clean": true,
+   "corners": 9,
+   "setup_ns": 20.33,
+   "setup_corner": "max_ss_100C_1v60",
+   "hold_ns": 0.27,
+   "hold_corner": "max_ff_n40C_1v95",
+   "gl": "PASS (1/1)",
+   "sdf": [
+    {
+     "corner": "nom_ss_100C_1v60",
+     "result": "PASS",
+     "tests": "1/1 pass, 0 fail"
+    },
+    {
+     "corner": "nom_ff_n40C_1v95",
+     "result": "PASS",
+     "tests": "1/1 pass, 0 fail"
+    }
+   ]
+  },
+  "verification": {
+   "lint": "Verilator `-Wall` lint clean",
+   "simulation": "6/6 pass (5 system with bit-exact frame checks, 1 TT CI)",
+   "formal": "k-induction of interlock, tamper, rid_fail and identity-lock properties (3 mutations caught)",
+   "suites": [
+    "system"
+   ],
+   "proofs": [
+    "ri_core_props.sby"
+   ]
+  },
+  "gds": {
+   "pdk": "sky130A",
+   "die_um": [
+    334.88,
+    225.76
+   ],
+   "bytes": 5773383
+  },
+  "datasheet": "/datasheets/SC-A05-datasheet.pdf"
+ },
+ {
+  "id": "SC-A06",
+  "slug": "sc-a06-dronecan-bridge",
+  "name": "DroneCAN Bridge",
+  "division": "Aeronautics",
+  "tagline": "CAN 2.0B controller with hardware DroneCAN NodeStatus heartbeat and data-type acceptance filter.",
+  "summary": "DroneCAN Bridge is a complete CAN protocol controller with the DroneCAN-specific parts in hardware: an acceptance filter on the data-type field and an autonomous NodeStatus heartbeat. A small host MCU then only handles application payloads. Peripheral makers would use it to reduce DroneCAN firmware work.",
+  "features": [
+   "CAN 2.0B data frames with 11-bit and 29-bit IDs, DLC 0-8; default timing gives 1 Mbit/s at 25 MHz",
+   "Bitwise arbitration, hard sync and resynchronization limited by SJW, CRC-15 (0x4599), bit stuffing",
+   "Fault confinement with TEC/REC, error-passive and bus-off with recovery after 128 x 11 recessive bits",
+   "Listen-only and loopback modes",
+   "Autonomous NodeStatus heartbeat (data type 341) with period in 10 ms units; node ID 0 disables it",
+   "Acceptance match and mask on ID bits [23:8]; host transmit buffer has priority over the heartbeat"
+  ],
+  "applications": [
+   "DroneCAN sensor and peripheral nodes",
+   "Flight-controller CAN interfaces",
+   "Power monitors, servos and GNSS modules"
+  ],
+  "customers": [
+   "Sensor and peripheral makers for DroneCAN ecosystems",
+   "Blue UAS component vendors",
+   "Flight-controller board makers"
+  ],
+  "interfaces": [
+   "CAN: can_tx output (external transceiver)",
+   "Host SPI mode 0 (ID 0xA6)",
+   "Outputs: rx_full, host interrupt, error-passive, bus-off, heartbeat toggle, busy"
+  ],
+  "companions": [
+   "External CAN transceiver"
+  ],
+  "replaces": "An MCU running a DroneCAN firmware stack, or an external CAN controller chip.",
+  "limitations": [
+   "Remote frames are received as headers and never transmitted",
+   "ISO 11898-1 special fault-confinement rules are not fully implemented",
+   "No CAN FD"
+  ],
+  "regulatory": "Sold as a component; the system integrator owns airworthiness and certification.",
+  "fto": "not screened",
+  "versions": [],
+  "pinout": [
+   {
+    "pin": "ui[0]",
+    "signal": "can_rx"
+   },
+   {
+    "pin": "ui[1]",
+    "signal": "host_sck"
+   },
+   {
+    "pin": "ui[2]",
+    "signal": "host_mosi"
+   },
+   {
+    "pin": "ui[3]",
+    "signal": "host_cs_n"
+   },
+   {
+    "pin": "uo[0]",
+    "signal": "can_tx"
+   },
+   {
+    "pin": "uo[1]",
+    "signal": "rx_full"
+   },
+   {
+    "pin": "uo[2]",
+    "signal": "host_irq"
+   },
+   {
+    "pin": "uo[3]",
+    "signal": "error_passive"
+   },
+   {
+    "pin": "uo[4]",
+    "signal": "bus_off"
+   },
+   {
+    "pin": "uo[5]",
+    "signal": "heartbeat_toggle"
+   },
+   {
+    "pin": "uo[6]",
+    "signal": "busy"
+   },
+   {
+    "pin": "uio[0]",
+    "signal": "host_miso"
+   }
+  ],
+  "status": "Verified RTL and signed-off GDS",
+  "statusNote": "GDS hardened and signed off; not fabricated",
+  "silicon": {
+   "process": "IHP SG13G2 (130 nm SiGe BiCMOS, CMOS logic)",
+   "pdk": "ihp-sg13g2",
+   "tiles": "2x2",
+   "die_um": [
+    419.52,
+    313.74
+   ],
+   "cells": 4590,
+   "utilization": 52.5,
+   "clock_mhz": 25,
+   "power_mw": 0.992,
+   "power_note": "post-layout OpenROAD estimate, default activity, nominal corner; not measured silicon",
+   "top": "tt_um_sascab_dronecan"
+  },
+  "signoff": {
+   "clean": true,
+   "corners": 3,
+   "setup_ns": 32.44,
+   "setup_corner": "nom_slow_1p08V_125C",
+   "hold_ns": 0.17,
+   "hold_corner": "nom_fast_1p32V_m40C",
+   "gl": "PASS (1/1)",
+   "sdf": [
+    {
+     "corner": "nom_slow_1p08V_125C",
+     "result": "PASS",
+     "tests": "1/1 pass, 0 fail"
+    },
+    {
+     "corner": "nom_fast_1p32V_m40C",
+     "result": "PASS",
+     "tests": "1/1 pass, 0 fail"
+    }
+   ]
+  },
+  "verification": {
+   "lint": "Verilator `-Wall` lint clean",
+   "simulation": "8/8 pass (7 system on a wired-AND bus, 1 TT CI)",
+   "formal": "k-induction of bus-drive properties (mutation-checked)",
+   "suites": [
+    "system"
+   ],
+   "proofs": [
+    "dc_can_props.sby"
+   ]
+  },
+  "gds": {
+   "pdk": "ihp-sg13g2",
+   "die_um": [
+    419.52,
+    313.74
+   ],
+   "bytes": 5234192
+  },
+  "datasheet": "/datasheets/SC-A06-datasheet.pdf"
+ },
+ {
+  "id": "SC-A07",
+  "slug": "sc-a07-foc-core",
+  "name": "FOC Core",
+  "division": "Aeronautics",
+  "tagline": "Hardware field-oriented current loop with CORDIC, PI control and dead-time PWM for motor drives.",
+  "summary": "FOC Core closes the current loop of a field-oriented motor controller in hardware. The host supplies phase currents and the rotor angle over SPI, and the core computes Clarke/Park transforms, PI control and min-max SVPWM, then drives six inverter gates. A gimbal or ESC maker would license it to offload the current loop and get deterministic gate safety.",
+  "features": [
+   "34 clocks per FOC step (1.36 us at 25 MHz) on one shared 18x18 multiplier; bit-exact with the Python model",
+   "14-iteration rotation-mode CORDIC, maximum error 2.7e-4",
+   "Q1.15 currents and voltages, KP Q4.12, KI Q0.16 with PI clamping at VMAX",
+   "Center-aligned PWM; PER 625 gives 20 kHz; configurable dead time (default 25 clocks)",
+   "Overcurrent (ILIM) and gate-driver fault inputs turn all six gates off within one clock",
+   "Formal k-induction proofs of no shoot-through and dead time"
+  ],
+  "applications": [
+   "Camera gimbals",
+   "Heavy-lift drone ESCs",
+   "Multi-axis robot joints"
+  ],
+  "customers": [
+   "Gimbal and heavy-lift ESC makers",
+   "Robotics and motion-control vendors",
+   "Drone propulsion integrators"
+  ],
+  "interfaces": [
+   "Host SPI mode 0 (ID 0xA7)",
+   "Six gate outputs (AH, AL, BH, BL, CH, CL)",
+   "Gate-driver fault input (active high)",
+   "PWM valley toggle output as sampling reference"
+  ],
+  "companions": [
+   "External gate drivers and inverter MOSFETs",
+   "Current-sense ADC supplying ia and ib"
+  ],
+  "replaces": "FOC firmware on MCUs such as STM32G4-class parts with motor-control libraries, or open SimpleFOC software.",
+  "limitations": [
+   "No sensorless observer, field weakening or MTPA on chip; the host owns them",
+   "Host supplies currents and rotor angle; no ADC or encoder interface",
+   "A fault does not clear while its source is active",
+   "Integer fixed-point only, with truncation and saturation to 16 bits"
+  ],
+  "regulatory": "Sold as a component; the system integrator owns airworthiness and certification.",
+  "fto": "yellow",
+  "versions": [],
+  "pinout": [
+   {
+    "pin": "ui[0]",
+    "signal": "driver_fault"
+   },
+   {
+    "pin": "ui[1]",
+    "signal": "host_sck"
+   },
+   {
+    "pin": "ui[2]",
+    "signal": "host_mosi"
+   },
+   {
+    "pin": "ui[3]",
+    "signal": "host_cs_n"
+   },
+   {
+    "pin": "uo[0]",
+    "signal": "phase_a_high"
+   },
+   {
+    "pin": "uo[1]",
+    "signal": "phase_a_low"
+   },
+   {
+    "pin": "uo[2]",
+    "signal": "phase_b_high"
+   },
+   {
+    "pin": "uo[3]",
+    "signal": "phase_b_low"
+   },
+   {
+    "pin": "uo[4]",
+    "signal": "phase_c_high"
+   },
+   {
+    "pin": "uo[5]",
+    "signal": "phase_c_low"
+   },
+   {
+    "pin": "uo[6]",
+    "signal": "fault"
+   },
+   {
+    "pin": "uo[7]",
+    "signal": "pwm_valley_toggle"
+   },
+   {
+    "pin": "uio[0]",
+    "signal": "host_miso"
+   }
+  ],
+  "status": "Verified RTL and signed-off GDS",
+  "statusNote": "GDS hardened and signed off; not fabricated",
+  "silicon": {
+   "process": "IHP SG13G2 (130 nm SiGe BiCMOS, CMOS logic)",
+   "pdk": "ihp-sg13g2",
+   "tiles": "3x2",
+   "die_um": [
+    636.96,
+    313.74
+   ],
+   "cells": 10287,
+   "utilization": 70.6,
+   "clock_mhz": 25,
+   "power_mw": 1.336,
+   "power_note": "post-layout OpenROAD estimate, default activity, nominal corner; not measured silicon",
+   "top": "tt_um_sascab_foc"
+  },
+  "signoff": {
+   "clean": true,
+   "corners": 3,
+   "setup_ns": 13.02,
+   "setup_corner": "nom_slow_1p08V_125C",
+   "hold_ns": 0.17,
+   "hold_corner": "nom_fast_1p32V_m40C",
+   "gl": "PASS (1/1)",
+   "sdf": [
+    {
+     "corner": "nom_slow_1p08V_125C",
+     "result": "PASS",
+     "tests": "1/1 pass, 0 fail"
+    },
+    {
+     "corner": "nom_fast_1p32V_m40C",
+     "result": "PASS",
+     "tests": "1/1 pass, 0 fail"
+    }
+   ]
+  },
+  "verification": {
+   "lint": "Verilator `-Wall` lint clean",
+   "simulation": "7/7 pass (4 core bit-exact, 2 system, 1 TT CI)",
+   "formal": "k-induction: no shoot-through, dead time, fault shutdown, clamps (2 mutations caught)",
+   "suites": [
+    "core",
+    "system"
+   ],
+   "proofs": [
+    "fo_core_props.sby",
+    "fo_pwm_props.sby"
+   ]
+  },
+  "gds": {
+   "pdk": "ihp-sg13g2",
+   "die_um": [
+    636.96,
+    313.74
+   ],
+   "bytes": 8593043
+  },
+  "datasheet": "/datasheets/SC-A07-datasheet.pdf"
+ },
+ {
+  "id": "SC-A08",
+  "slug": "sc-a08-rc-link-hub",
+  "name": "RC-Link Hub",
+  "division": "Aeronautics",
+  "tagline": "Dual CRSF and SBUS receiver hub with failover, hardware failsafe and 8 PWM outputs.",
+  "summary": "RC-Link Hub decodes CRSF and SBUS frames, selects between the two links with automatic failover, applies a configurable failsafe and drives eight PWM outputs. It works without flight-controller firmware. An OEM would use it for receiver redundancy, for example a long-range ELRS link with a backup SBUS receiver.",
+  "features": [
+   "CRSF at 416.7 kbaud 8N1 with CRC-8 (0xD5); only RC_CHANNELS_PACKED frames (type 0x16) carry channels",
+   "SBUS at 100 kbaud 8E2 with configurable inversion, parity check on every byte, failsafe flag handled",
+   "Health timeout in 10 ms units (default 100 ms); preferred link used if healthy, otherwise the other",
+   "Frames commit only if they validate and the link kept ownership of the staging register (formally proven)",
+   "Three failsafe modes: hold, preset for channels 1-8, neutral (throttle 172, others 992)",
+   "8 PWM outputs at 50 Hz or 400 Hz, 800-2200 us; configuration lockable"
+  ],
+  "applications": [
+   "Redundant RC receiver systems",
+   "Fixed-wing and agricultural drones",
+   "Robotics receivers with hardware failsafe"
+  ],
+  "customers": [
+   "RC receiver makers",
+   "Fixed-wing and agricultural drone integrators",
+   "Flight-controller board makers"
+  ],
+  "interfaces": [
+   "crsf_rx and sbus_rx serial inputs",
+   "Host SPI mode 0 (ID 0xA8)",
+   "8 PWM outputs",
+   "failsafe and source_sbus status outputs"
+  ],
+  "companions": [
+   "CRSF receiver (such as an ELRS receiver)",
+   "SBUS receiver"
+  ],
+  "replaces": "Receiver and flight-controller firmware decoding of CRSF/SBUS on a small MCU.",
+  "limitations": [
+   "Level 1 has no PPM, iBus, DShot outputs or channel mixing",
+   "Only RC_CHANNELS_PACKED CRSF frames are used",
+   "Configuration is locked until reset once locked",
+   "No output before the first valid frame"
+  ],
+  "regulatory": "Sold as a component; the system integrator owns airworthiness and certification.",
+  "fto": "not screened",
+  "versions": [],
+  "pinout": [
+   {
+    "pin": "ui[0]",
+    "signal": "crsf_rx"
+   },
+   {
+    "pin": "ui[1]",
+    "signal": "sbus_rx"
+   },
+   {
+    "pin": "ui[3]",
+    "signal": "host_sck"
+   },
+   {
+    "pin": "ui[4]",
+    "signal": "host_mosi"
+   },
+   {
+    "pin": "ui[5]",
+    "signal": "host_cs_n"
+   },
+   {
+    "pin": "uo[0]",
+    "signal": "pwm_1"
+   },
+   {
+    "pin": "uo[1]",
+    "signal": "pwm_2"
+   },
+   {
+    "pin": "uo[2]",
+    "signal": "pwm_3"
+   },
+   {
+    "pin": "uo[3]",
+    "signal": "pwm_4"
+   },
+   {
+    "pin": "uo[4]",
+    "signal": "pwm_5"
+   },
+   {
+    "pin": "uo[5]",
+    "signal": "pwm_6"
+   },
+   {
+    "pin": "uo[6]",
+    "signal": "pwm_7"
+   },
+   {
+    "pin": "uo[7]",
+    "signal": "pwm_8"
+   },
+   {
+    "pin": "uio[0]",
+    "signal": "host_miso"
+   },
+   {
+    "pin": "uio[1]",
+    "signal": "failsafe"
+   },
+   {
+    "pin": "uio[2]",
+    "signal": "source_sbus"
+   }
+  ],
+  "status": "Verified RTL and signed-off GDS",
+  "statusNote": "GDS hardened and signed off; not fabricated",
+  "silicon": {
+   "process": "SkyWater SKY130 (130 nm)",
+   "pdk": "sky130A",
+   "tiles": "2x2",
+   "die_um": [
+    334.88,
+    225.76
+   ],
+   "cells": 5163,
+   "utilization": 73.5,
+   "clock_mhz": 25,
+   "power_mw": 1.618,
+   "power_note": "post-layout OpenROAD estimate, default activity, nominal corner; not measured silicon",
+   "top": "tt_um_sascab_rclink_hub"
+  },
+  "signoff": {
+   "clean": true,
+   "corners": 9,
+   "setup_ns": 21.89,
+   "setup_corner": "max_ss_100C_1v60",
+   "hold_ns": 0.27,
+   "hold_corner": "max_ff_n40C_1v95",
+   "gl": "PASS (1/1)",
+   "sdf": [
+    {
+     "corner": "nom_ss_100C_1v60",
+     "result": "PASS",
+     "tests": "1/1 pass, 0 fail"
+    },
+    {
+     "corner": "nom_ff_n40C_1v95",
+     "result": "PASS",
+     "tests": "1/1 pass, 0 fail"
+    }
+   ]
+  },
+  "verification": {
+   "lint": "Verilator `-Wall` lint clean",
+   "simulation": "7/7 pass (6 system, 1 TT CI)",
+   "formal": "k-induction of staging ownership and commit rule (mutation-checked)",
+   "suites": [
+    "system"
+   ],
+   "proofs": [
+    "rh_core_props.sby"
+   ]
+  },
+  "gds": {
+   "pdk": "sky130A",
+   "die_um": [
+    334.88,
+    225.76
+   ],
+   "bytes": 5539666
+  },
+  "datasheet": "/datasheets/SC-A08-datasheet.pdf"
+ },
+ {
+  "id": "SC-A09",
+  "slug": "sc-a09-sensor-voter",
+  "name": "Sensor Voter",
+  "division": "Aeronautics",
+  "tagline": "Triple-redundant IMU reader with simultaneous sampling and median voting.",
+  "summary": "Sensor Voter reads three IMUs over SPI at the same instant, votes each data word through a median and flags IMUs that deviate persistently. It outputs the voted words and fault flags to a host over SPI. Redundant-sensor flight-controller makers would use it to remove a common-mode software path.",
+  "features": [
+   "SPI master mode 3 with shared SCK/MOSI, three chip selects and three MISO inputs; SCK 25 MHz / (2 x (DIV+1))",
+   "Burst read of 6 words with all three chip selects asserted together",
+   "Internal timer (default 1 ms) or external trigger input",
+   "4-stage voting pipeline: comparisons, median select, absolute deviation, threshold compare",
+   "Per-IMU persistence counter 0-15; declared failed at 8 and latched until CMD 0xC1; alarm at two or more failures",
+   "Median property formally proven"
+  ],
+  "applications": [
+   "Redundant flight controllers",
+   "Enterprise, survey and heavy-lift drones",
+   "Fault-tolerant sensing subsystems"
+  ],
+  "customers": [
+   "Redundant flight-controller makers",
+   "High-reliability BVLOS OEMs",
+   "Defense UAS integrators"
+  ],
+  "interfaces": [
+   "Three IMU SPI ports (shared SCK/MOSI, three CS, three MISO)",
+   "Host SPI mode 0 (ID 0xA9)",
+   "ext_trigger input",
+   "drdy_toggle, fault_any and alarm outputs"
+  ],
+  "companions": [
+   "Three SPI IMUs"
+  ],
+  "replaces": "Software voting inside flight-controller firmware, with one MCU reading the IMUs one after another.",
+  "limitations": [
+   "Level 1 only: no per-axis rate or stuck detection, no 9-axis, no I2C IMUs",
+   "Voting is median only, with no output averaging",
+   "Mismatch is judged per word against a single threshold",
+   "Needs SPI_DIV of at least 2"
+  ],
+  "regulatory": "Sold as a component; the system integrator owns airworthiness and certification.",
+  "fto": "not screened",
+  "versions": [],
+  "pinout": [
+   {
+    "pin": "ui[0]",
+    "signal": "imu_a_miso"
+   },
+   {
+    "pin": "ui[1]",
+    "signal": "imu_b_miso"
+   },
+   {
+    "pin": "ui[2]",
+    "signal": "imu_c_miso"
+   },
+   {
+    "pin": "ui[3]",
+    "signal": "host_sck"
+   },
+   {
+    "pin": "ui[4]",
+    "signal": "host_mosi"
+   },
+   {
+    "pin": "ui[5]",
+    "signal": "host_cs_n"
+   },
+   {
+    "pin": "ui[6]",
+    "signal": "ext_trigger"
+   },
+   {
+    "pin": "uo[0]",
+    "signal": "imu_sck"
+   },
+   {
+    "pin": "uo[1]",
+    "signal": "imu_mosi"
+   },
+   {
+    "pin": "uo[2]",
+    "signal": "imu_a_cs_n"
+   },
+   {
+    "pin": "uo[3]",
+    "signal": "imu_b_cs_n"
+   },
+   {
+    "pin": "uo[4]",
+    "signal": "imu_c_cs_n"
+   },
+   {
+    "pin": "uo[5]",
+    "signal": "drdy_toggle"
+   },
+   {
+    "pin": "uo[6]",
+    "signal": "fault_any"
+   },
+   {
+    "pin": "uo[7]",
+    "signal": "alarm"
+   },
+   {
+    "pin": "uio[0]",
+    "signal": "host_miso"
+   }
+  ],
+  "status": "Verified RTL and signed-off GDS",
+  "statusNote": "GDS hardened and signed off; not fabricated",
+  "silicon": {
+   "process": "GlobalFoundries GF180MCU (180 nm)",
+   "pdk": "gf180mcuD",
+   "tiles": "1x2",
+   "die_um": [
+    346.64,
+    325.36
+   ],
+   "cells": 4130,
+   "utilization": 89,
+   "clock_mhz": 25,
+   "power_mw": 6.814,
+   "power_note": "post-layout OpenROAD estimate, default activity, nominal corner; not measured silicon",
+   "top": "tt_um_sascab_sensor_voter"
+  },
+  "signoff": {
+   "clean": true,
+   "corners": 9,
+   "setup_ns": 4.37,
+   "setup_corner": "max_ss_125C_3v00",
+   "hold_ns": 0.46,
+   "hold_corner": "max_ff_n40C_3v60",
+   "gl": "PASS (1/1)",
+   "sdf": [
+    {
+     "corner": "nom_ss_125C_3v00",
+     "result": "PASS",
+     "tests": "1/1 pass, 0 fail"
+    },
+    {
+     "corner": "nom_ff_n40C_3v60",
+     "result": "PASS",
+     "tests": "1/1 pass, 0 fail"
+    }
+   ]
+  },
+  "verification": {
+   "lint": "Verilator `-Wall` lint clean",
+   "simulation": "6/6 pass (5 system with 3 SPI IMU models, 1 TT CI)",
+   "formal": "k-induction incl. the true median property (mutation-checked)",
+   "suites": [
+    "system"
+   ],
+   "proofs": [
+    "sv_props.sby"
+   ]
+  },
+  "gds": {
+   "pdk": "gf180mcuD",
+   "die_um": [
+    346.64,
+    325.36
+   ],
+   "bytes": 2240221
+  },
+  "datasheet": "/datasheets/SC-A09-datasheet.pdf"
+ },
+ {
+  "id": "SC-A10",
+  "slug": "sc-a10-secure-link-crypto",
+  "name": "Secure Link Crypto",
+  "division": "Aeronautics",
+  "tagline": "Compact AES-128-GCM authenticated encryption with replay protection for command and telemetry links.",
+  "summary": "Secure Link Crypto is a serial AES-128-GCM engine with a write-only key register and a 64-packet anti-replay window. The host feeds IV, AAD and payload over SPI and reads back ciphertext and the tag. A datalink integrator could use it to add authenticated encryption without software crypto on the flight computer.",
+  "features": [
+   "AES-128 forward cipher only, per FIPS-197; GCM per NIST SP 800-38D with 96-bit IV, 128-bit tag, AAD and partial last blocks",
+   "About 190 clocks per 16-byte block (16.8 Mbit/s at 25 MHz); the SPI link is the practical limit",
+   "64-packet sliding anti-replay window on the IV's last 32 bits; updated only on a matching tag and a fresh sequence number",
+   "Write-only key register; no address returns key bits",
+   "4 shared S-boxes with in-place key restore; about 800 flops, needs a 4x2 tile",
+   "Verified against FIPS-197 C.1 and SP 800-38D test cases 2 and 4; formal properties on key handling and packet acceptance"
+  ],
+  "applications": [
+   "Command and telemetry link encryption",
+   "Secure datalinks between ground station and aircraft",
+   "Authenticated packet links on defense-adjacent UAS"
+  ],
+  "customers": [
+   "Secure-radio and datalink integrators",
+   "Defense-adjacent UAS OEMs"
+  ],
+  "interfaces": [
+   "Host SPI mode 0 (ID 0xAC)",
+   "Outputs: busy, key ready, packet accepted, tag match"
+  ],
+  "companions": [],
+  "replaces": "MCU hardware AES peripherals or software crypto, and secure elements for key handling.",
+  "limitations": [
+   "Not FIPS 140-3 certified",
+   "No side-channel countermeasures (power/EM, fault injection)",
+   "No secure key storage and no RNG; the host must never repeat an IV under one key",
+   "AES-128 only; no decryption cipher mode beyond GCM, and no ChaCha20-Poly1305"
+  ],
+  "regulatory": "Export-control classification (US EAR Category 5 Part 2, 5A002/5D002; Wassenaar-based Mexican equivalents) is pending a decision by company management before any sale or license of silicon or proprietary RTL.",
+  "fto": "not screened",
+  "versions": [],
+  "pinout": [
+   {
+    "pin": "ui[1]",
+    "signal": "host_sck"
+   },
+   {
+    "pin": "ui[2]",
+    "signal": "host_mosi"
+   },
+   {
+    "pin": "ui[3]",
+    "signal": "host_cs_n"
+   },
+   {
+    "pin": "uo[0]",
+    "signal": "busy"
+   },
+   {
+    "pin": "uo[1]",
+    "signal": "key_ready"
+   },
+   {
+    "pin": "uo[2]",
+    "signal": "packet_accepted"
+   },
+   {
+    "pin": "uo[3]",
+    "signal": "tag_match"
+   },
+   {
+    "pin": "uio[0]",
+    "signal": "host_miso"
+   }
+  ],
+  "status": "Verified RTL and signed-off GDS",
+  "statusNote": "GDS hardened and signed off; not fabricated",
+  "silicon": {
+   "process": "IHP SG13G2 (130 nm SiGe BiCMOS, CMOS logic)",
+   "pdk": "ihp-sg13g2",
+   "tiles": "4x2",
+   "die_um": [
+    854.4,
+    313.74
+   ],
+   "cells": 14276,
+   "utilization": 69.2,
+   "clock_mhz": 25,
+   "power_mw": 1.656,
+   "power_note": "post-layout OpenROAD estimate, default activity, nominal corner; not measured silicon",
+   "top": "tt_um_sascab_slc"
+  },
+  "signoff": {
+   "clean": true,
+   "corners": 3,
+   "setup_ns": 25.16,
+   "setup_corner": "nom_slow_1p08V_125C",
+   "hold_ns": 0.17,
+   "hold_corner": "nom_fast_1p32V_m40C",
+   "gl": "PASS (1/1)",
+   "sdf": [
+    {
+     "corner": "nom_slow_1p08V_125C",
+     "result": "PASS",
+     "tests": "1/1 pass, 0 fail"
+    },
+    {
+     "corner": "nom_fast_1p32V_m40C",
+     "result": "PASS",
+     "tests": "1/1 pass, 0 fail"
+    }
+   ]
+  },
+  "verification": {
+   "lint": "Verilator `-Wall` lint clean",
+   "simulation": "5/5 pass (3 core, 1 system, 1 TT CI with NIST case 3)",
+   "formal": "k-induction: key integrity, acceptance only with tag match and fresh sequence (key-write mutation caught by BMC; accept-without-tag mutation caught by the forged-tag simulation test, since BMC would need ~130 cycles of depth)",
+   "suites": [
+    "core",
+    "system"
+   ],
+   "proofs": [
+    "ac_gcm_props.sby"
+   ]
+  },
+  "gds": {
+   "pdk": "ihp-sg13g2",
+   "die_um": [
+    854.4,
+    313.74
+   ],
+   "bytes": 11832836
+  },
+  "datasheet": "/datasheets/SC-A10-datasheet.pdf"
+ }
+]

@@ -1,0 +1,505 @@
+[
+ {
+  "date": "2026-03-01",
+  "slug": "radio-power-sets-battery-life",
+  "old": "post-radio-power",
+  "en": {
+   "title": "Why the radio, not the sensor, sets battery life",
+   "lede": "In a connected cardiac monitor, almost nobody optimises the part that actually burns the power.",
+   "body": [
+    {
+     "t": "p",
+     "x": "When a team designs a wearable cardiac monitor, the power conversation almost always starts at the analogue front end. That is understandable: it is the delicate part, it determines signal quality, and it gets the most attention on the datasheet."
+    },
+    {
+     "t": "p",
+     "x": "But the power budget is rarely decided there."
+    },
+    {
+     "t": "h2",
+     "x": "Where the energy goes"
+    },
+    {
+     "t": "p",
+     "x": "In a device that transmits, consumption tends to break down by order of magnitude like this: the analogue front end and converter operate in microwatts or a few milliwatts; the processor, in intermittent active mode, somewhat above that; and the radio transceiver, when it turns on, draws tens of milliamps."
+    },
+    {
+     "t": "p",
+     "x": "The difference is not only in instantaneous current but in the product of current and time. Every transmit window means powering up the radio, synchronising, transmitting and waiting for acknowledgement. The larger the payload, the more windows are needed and the longer the radio stays on."
+    },
+    {
+     "t": "p",
+     "x": "The practical consequence: halving the bytes that leave the device has an effect on battery life that no front-end optimisation can match."
+    },
+    {
+     "t": "h2",
+     "x": "Why doing it in firmware is not enough"
+    },
+    {
+     "t": "p",
+     "x": "The obvious objection is that compression can already be done in software, on the microcontroller that is already there. And that is true — up to a point."
+    },
+    {
+     "t": "ul",
+     "items": [
+      "The MCU has to wake up to compress, and waking it costs energy.",
+      "The energy cost of compression becomes dependent on whatever else the processor is running, which makes the budget hard to bound.",
+      "CPU time spent compressing is time not available for arrhythmia detection, link management or the rest of the application."
+     ]
+    },
+    {
+     "t": "p",
+     "x": "A dedicated hardware block inverts that relationship. Compression happens in the data path, without processor involvement, at a bounded and predictable energy cost. The MCU gets to sleep more, not less."
+    },
+    {
+     "t": "h2",
+     "x": "The design criterion that follows"
+    },
+    {
+     "t": "p",
+     "x": "From this comes the constraint that governs the design of a compression block for this class of device: the core has to consume less energy than the transmission it removes. If it fails that test, its compression ratio does not matter."
+    },
+    {
+     "t": "p",
+     "x": "It is an uncomfortable constraint, because it sharply limits how much logic you can spend. It is also why a general-purpose algorithm, however good it is at compressing, is almost never the right answer here: it spends too much for the saving it achieves."
+    },
+    {
+     "t": "h2",
+     "x": "What to measure"
+    },
+    {
+     "t": "p",
+     "x": "If you are evaluating compression for a device like this, the useful questions are not about compression ratio in isolation. They are these:"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "How many joules does it cost to compress one minute of signal?",
+      "How many joules does that compression save in radio-on time?",
+      "What is the net balance on your real transmission profile, not the vendor’s?",
+      "What happens to that balance when the link degrades and retransmissions kick in?"
+     ]
+    },
+    {
+     "t": "p",
+     "x": "The fourth is usually the one that decides, and it is the one least often measured."
+    }
+   ]
+  },
+  "es": {
+   "title": "Por qué la radio, y no el sensor, define la autonomía",
+   "lede": "En un monitor cardíaco conectado, casi nadie optimiza la parte que más energía consume.",
+   "body": [
+    {
+     "t": "p",
+     "x": "Cuando un equipo diseña un monitor cardíaco portátil, la conversación sobre consumo casi siempre empieza en el front-end analógico. Es comprensible: es la parte delicada, la que define la calidad de la señal, y la que más atención recibe en la hoja de datos."
+    },
+    {
+     "t": "p",
+     "x": "Pero el presupuesto energético rara vez se decide ahí."
+    },
+    {
+     "t": "h2",
+     "x": "Dónde se va la energía"
+    },
+    {
+     "t": "p",
+     "x": "En un dispositivo que transmite, el orden de magnitud del consumo suele repartirse así: el front-end analógico y el convertidor operan en microwatts o pocos miliwatts; el procesador, en modo activo intermitente, algo por encima; y el transceptor de radio, cuando enciende, consume decenas de miliamperes."
+    },
+    {
+     "t": "p",
+     "x": "La diferencia no está solo en la corriente instantánea, sino en el producto corriente × tiempo. Cada ventana de transmisión implica encender el radio, sincronizar, transmitir y esperar confirmación. Cuanto más grande es la carga útil, más ventanas se necesitan y más tiempo pasa el radio encendido."
+    },
+    {
+     "t": "p",
+     "x": "La consecuencia práctica: reducir a la mitad los bytes que salen del dispositivo tiene un efecto sobre la batería que ninguna optimización del front-end puede igualar."
+    },
+    {
+     "t": "h2",
+     "x": "Por qué no basta con comprimir en firmware"
+    },
+    {
+     "t": "p",
+     "x": "La objeción evidente es que la compresión ya se puede hacer en software, en el microcontrolador que ya está ahí. Y es cierto —hasta cierto punto."
+    },
+    {
+     "t": "ul",
+     "items": [
+      "El MCU tiene que despertar para comprimir, y despertarlo tiene un costo.",
+      "El costo energético de la compresión pasa a depender de qué más esté ejecutando el procesador, lo que hace el presupuesto difícil de acotar.",
+      "El tiempo de CPU dedicado a comprimir es tiempo que no está disponible para detección de arritmias, gestión del enlace o el resto de la aplicación."
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Un bloque de hardware dedicado invierte esa relación. La compresión ocurre en el camino del dato, sin intervención del procesador, con un costo energético acotado y predecible. El MCU puede quedarse dormido más tiempo, no menos."
+    },
+    {
+     "t": "h2",
+     "x": "El criterio de diseño que se desprende"
+    },
+    {
+     "t": "p",
+     "x": "De aquí sale la restricción que gobierna el diseño de un bloque de compresión para este tipo de dispositivo: el núcleo tiene que consumir menos energía que la transmisión que elimina. Si no cumple eso, no importa qué tan buena sea su razón de compresión."
+    },
+    {
+     "t": "p",
+     "x": "Es una restricción incómoda, porque acota mucho cuánta lógica puedes gastar. También es la razón por la que un algoritmo genérico de propósito general, por bueno que sea comprimiendo, casi nunca es la respuesta correcta aquí: gasta demasiado para el ahorro que consigue."
+    },
+    {
+     "t": "h2",
+     "x": "Qué medir"
+    },
+    {
+     "t": "p",
+     "x": "Si estás evaluando compresión para un dispositivo de este tipo, las preguntas útiles no son sobre la razón de compresión aislada. Son estas:"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "¿Cuántos joules cuesta comprimir un minuto de señal?",
+      "¿Cuántos joules ahorra esa compresión en tiempo de radio encendido?",
+      "¿Cuál es el saldo neto en tu perfil real de transmisión, no en el del fabricante?",
+      "¿Qué le pasa a ese saldo cuando el enlace se degrada y hay retransmisiones?"
+     ]
+    },
+    {
+     "t": "p",
+     "x": "La cuarta suele ser la que decide, y es la que menos se mide."
+    }
+   ]
+  }
+ },
+ {
+  "date": "2026-04-01",
+  "slug": "lossless-or-near-lossless-ecg",
+  "old": "post-lossless",
+  "en": {
+   "title": "Lossless or near-lossless: what an ECG can afford to lose",
+   "lede": "Discarding information from a cardiac signal is not a compression decision. It is a clinical one.",
+   "body": [
+    {
+     "t": "p",
+     "x": "Every conversation about ECG compression arrives sooner or later at the same question: does it have to be lossless?"
+    },
+    {
+     "t": "p",
+     "x": "The honest answer is that it depends on who will read the signal and why. And that is precisely why the decision should not be made by the algorithm vendor alone."
+    },
+    {
+     "t": "h2",
+     "x": "What each term means"
+    },
+    {
+     "t": "p",
+     "x": "Lossless: the reconstructed signal is identical, sample for sample, to the original. There is no possible argument about what was lost, because nothing was. The cost is a more modest compression ratio."
+    },
+    {
+     "t": "p",
+     "x": "Near-lossless: the error on every reconstructed sample is guaranteed to stay within a defined maximum. This is not “roughly similar”: it is a hard, verifiable bound you can document."
+    },
+    {
+     "t": "p",
+     "x": "Lossy: information is discarded according to a perceptual or statistical quality criterion. That is what audio and video use. On a diagnostic signal it is far harder to justify, because the notion of “close enough” does not match the clinician’s."
+    },
+    {
+     "t": "h2",
+     "x": "Why morphology matters more than mean error"
+    },
+    {
+     "t": "p",
+     "x": "The usual compression metrics — mean squared error, signal-to-noise ratio — average across the whole signal. And an ECG is, for most of its duration, baseline."
+    },
+    {
+     "t": "p",
+     "x": "An algorithm can post an excellent mean error and still have deformed exactly the segment that matters. If a method slightly smooths the QRS complex or shifts the ST segment by a few tenths of a millivolt, the mean error barely moves — but the interpretation can change."
+    },
+    {
+     "t": "p",
+     "x": "That is why, in this domain, the relevant metric is not the average: it is the maximum error bound, evaluated specifically over the diagnostically relevant regions."
+    },
+    {
+     "t": "h2",
+     "x": "How we approach it"
+    },
+    {
+     "t": "p",
+     "x": "Our position is that the choice between lossless and near-lossless is a parameter of the customer’s product, not a fixed property of the core. The team that understands the device’s clinical use — and that will answer for it before a regulator — is the team that should set that bound."
+    },
+    {
+     "t": "p",
+     "x": "What is our responsibility is that the bound be verifiable: that a reference model exists against which the customer can confirm, on their own recordings, that the error never exceeds what was declared. A number on a datasheet does not do that. An auditable reference implementation does."
+    },
+    {
+     "t": "h2",
+     "x": "The question worth asking first"
+    },
+    {
+     "t": "p",
+     "x": "Before comparing compression ratios across vendors, it is worth answering this:"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "Who reads the reconstructed signal: a detection algorithm, a technician, a cardiologist?",
+      "Is the signal for screening, or is it diagnostic evidence?",
+      "What would you need to be able to demonstrate to an auditor about what happened to it?"
+     ]
+    },
+    {
+     "t": "p",
+     "x": "If the answer to the third is “that it was not altered”, the conversation about aggressive compression ratios ends fairly quickly — and it should."
+    },
+    {
+     "t": "h2",
+     "x": "Where we land"
+    },
+    {
+     "t": "p",
+     "x": "BioRLE is lossless, in both generations. We do not offer a lossy mode or a configurable error bound, because in the domain we work in the answer to that third question is almost always the same. We would rather take a more modest compression ratio and have no regulatory conversation at all."
+    }
+   ]
+  },
+  "es": {
+   "title": "Sin pérdida o casi sin pérdida: qué puede permitirse perder un ECG",
+   "lede": "Descartar información en una señal cardíaca no es una decisión de compresión. Es una decisión clínica.",
+   "body": [
+    {
+     "t": "p",
+     "x": "Toda conversación sobre compresión de ECG llega tarde o temprano al mismo punto: ¿hace falta que sea sin pérdida?"
+    },
+    {
+     "t": "p",
+     "x": "La respuesta honesta es que depende de quién vaya a leer la señal y para qué. Y esa es precisamente la razón por la que la decisión no debería tomarla el proveedor del algoritmo en solitario."
+    },
+    {
+     "t": "h2",
+     "x": "Qué significa cada cosa"
+    },
+    {
+     "t": "p",
+     "x": "Sin pérdida (lossless): la señal reconstruida es idéntica, muestra por muestra, a la original. No hay ninguna discusión posible sobre qué se perdió, porque no se perdió nada. El costo es una razón de compresión más modesta."
+    },
+    {
+     "t": "p",
+     "x": "Casi sin pérdida (near-lossless): se garantiza que el error de cada muestra reconstruida está acotado por un valor máximo definido. No es “aproximadamente parecido”: es una cota dura, verificable, que puedes documentar."
+    },
+    {
+     "t": "p",
+     "x": "Con pérdida (lossy): se descarta información según un criterio de calidad percibida o estadística. Es lo que se usa en audio y video. En una señal diagnóstica es mucho más difícil de justificar, porque el criterio de “parecido” no coincide con el criterio del clínico."
+    },
+    {
+     "t": "h2",
+     "x": "Por qué la morfología importa más que el error medio"
+    },
+    {
+     "t": "p",
+     "x": "Las métricas habituales de compresión —error cuadrático medio, relación señal-ruido— promedian sobre toda la señal. Y un ECG es, en su mayor parte, línea de base."
+    },
+    {
+     "t": "p",
+     "x": "Un algoritmo puede tener un error medio excelente y aun así haber deformado justo el segmento que importa. Si un método suaviza ligeramente el complejo QRS o desplaza el segmento ST unas décimas de milivoltio, el error medio apenas se mueve —pero la interpretación puede cambiar."
+    },
+    {
+     "t": "p",
+     "x": "Por eso, en este dominio, la métrica relevante no es el promedio: es la cota máxima de error, evaluada específicamente sobre las regiones diagnósticamente relevantes."
+    },
+    {
+     "t": "h2",
+     "x": "Cómo lo planteamos"
+    },
+    {
+     "t": "p",
+     "x": "Nuestra posición es que la elección entre sin pérdida y casi sin pérdida es un parámetro del producto del cliente, no una característica fija del núcleo. El equipo que conoce el uso clínico del dispositivo —y que responderá por él ante un regulador— es quien debe fijar esa cota."
+    },
+    {
+     "t": "p",
+     "x": "Lo que sí nos corresponde a nosotros es que la cota sea verificable: que exista un modelo de referencia con el que el cliente pueda comprobar, sobre sus propios registros, que el error nunca excede lo declarado. Un número en una hoja de datos no sirve para eso. Una implementación de referencia auditable sí."
+    },
+    {
+     "t": "h2",
+     "x": "La pregunta que conviene hacerse primero"
+    },
+    {
+     "t": "p",
+     "x": "Antes de comparar razones de compresión entre proveedores, vale la pena responder esto:"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "¿Quién lee la señal reconstruida: un algoritmo de detección, un técnico, un cardiólogo?",
+      "¿La señal es de tamizaje o es evidencia diagnóstica?",
+      "¿Qué tendrías que poder demostrar ante un auditor sobre lo que le pasó a esa señal?"
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Si la tercera respuesta es “que no se alteró”, la conversación sobre razones de compresión agresivas termina bastante rápido —y así debe ser."
+    },
+    {
+     "t": "h2",
+     "x": "Dónde quedamos nosotros"
+    },
+    {
+     "t": "p",
+     "x": "BioRLE es sin pérdida, en sus dos generaciones. No ofrecemos un modo con pérdida ni una cota de error configurable, porque para el dominio en el que trabajamos la respuesta a la tercera pregunta casi siempre es la misma. Preferimos una razón de compresión más modesta y una conversación regulatoria que no existe."
+    }
+   ]
+  }
+ },
+ {
+  "date": "2026-05-01",
+  "slug": "what-fabless-means-for-your-supply-chain",
+  "old": "post-fabless",
+  "en": {
+   "title": "What fabless means for your supply chain",
+   "lede": "Fabless, foundry and IDM are not just business models: they change where your risk sits.",
+   "body": [
+    {
+     "t": "p",
+     "x": "If you buy silicon, sooner or later you care about how your supplier is organised. The industry’s three models are not equivalent from a risk point of view."
+    },
+    {
+     "t": "h2",
+     "x": "The three models"
+    },
+    {
+     "t": "p",
+     "x": "IDM (Integrated Device Manufacturer). Designs and manufactures under one roof. It controls the whole process, but carries the fixed cost of operating plants — and the pressure to keep them loaded."
+    },
+    {
+     "t": "p",
+     "x": "Foundry. Manufactures what others design. It has no products of its own; it sells manufacturing capacity."
+    },
+    {
+     "t": "p",
+     "x": "Fabless. Designs and does not manufacture. It contracts production out to a foundry. Its asset is intellectual property, not a plant."
+    },
+    {
+     "t": "h2",
+     "x": "Where the risk sits in each case"
+    },
+    {
+     "t": "p",
+     "x": "For a buyer, the practical difference is in what breaks when something breaks."
+    },
+    {
+     "t": "ul",
+     "items": [
+      "With an IDM, design and capacity are coupled. If their plant has a problem, your supply has a problem, and there is no natural second source.",
+      "With a fabless supplier, the design is portable in principle. If the foundry fails, migration is possible — expensive and slow, but possible.",
+      "With licensed IP instead of a component, you do the integrating. The dependency on a physical part disappears: what you receive is files."
+     ]
+    },
+    {
+     "t": "p",
+     "x": "That last point is the one most often overlooked. Licensing an IP block instead of buying a chip does not eliminate supply risk — it moves it into your own relationship with your foundry, which you probably already manage."
+    },
+    {
+     "t": "h2",
+     "x": "What to ask a fabless supplier"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "Is the design portable across processes, or tied to one specific foundry?",
+      "What exactly do I receive: RTL, a model, documentation, verification vectors?",
+      "What happens to my licence if the company disappears? Is there source code escrow?",
+      "How much of the design can I inspect before committing?"
+     ]
+    },
+    {
+     "t": "p",
+     "x": "The fourth separates suppliers fastest. A core published under an open licence answers it without a non-disclosure agreement, and incidentally reduces exposure on the other three: if you can read the algorithm, your dependency on the supplier is smaller than it would be with a black box."
+    },
+    {
+     "t": "h2",
+     "x": "Why we chose to be fabless"
+    },
+    {
+     "t": "p",
+     "x": "For a young company the immediate reason is capital: a plant costs orders of magnitude more than a design team, and that capital is not recoverable if the product does not find a market."
+    },
+    {
+     "t": "p",
+     "x": "But there is a second, less obvious reason. With no plant to fill, there is no pressure to sell volume in order to amortise idle capacity. We can afford to tell a customer that our block is not right for their case — and sometimes that is the correct answer."
+    }
+   ]
+  },
+  "es": {
+   "title": "Qué significa fabless para tu cadena de suministro",
+   "lede": "Fabless, foundry e IDM no son solo modelos de negocio: cambian dónde está tu riesgo.",
+   "body": [
+    {
+     "t": "p",
+     "x": "Si compras silicio, tarde o temprano te importa cómo está organizado quien te lo vende. Los tres modelos de la industria no son equivalentes desde el punto de vista del riesgo."
+    },
+    {
+     "t": "h2",
+     "x": "Los tres modelos"
+    },
+    {
+     "t": "p",
+     "x": "IDM (Integrated Device Manufacturer). Diseña y fabrica bajo el mismo techo. Controla todo el proceso, pero carga con el costo fijo de operar plantas —y con la presión de mantenerlas ocupadas."
+    },
+    {
+     "t": "p",
+     "x": "Foundry. Fabrica lo que otros diseñan. No tiene productos propios; vende capacidad de manufactura."
+    },
+    {
+     "t": "p",
+     "x": "Fabless. Diseña y no fabrica. Contrata la manufactura a una foundry. Su activo es la propiedad intelectual, no la planta."
+    },
+    {
+     "t": "h2",
+     "x": "Dónde queda el riesgo en cada caso"
+    },
+    {
+     "t": "p",
+     "x": "Para quien compra, la diferencia práctica está en qué falla cuando algo falla."
+    },
+    {
+     "t": "ul",
+     "items": [
+      "Con un IDM, el diseño y la capacidad están acoplados. Si su planta tiene un problema, tu suministro tiene un problema, y no hay una segunda fuente natural.",
+      "Con un proveedor fabless, el diseño es portable en principio. Si la foundry falla, existe la posibilidad de migrar —costosa y lenta, pero existe.",
+      "Con IP licenciada en lugar de un componente, el diseño lo integras tú. La dependencia de una parte física desaparece: lo que recibes son archivos."
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Ese último punto es el que suele pasarse por alto. Licenciar un bloque de IP en vez de comprar un chip no elimina el riesgo de suministro —lo traslada a tu propia relación con tu foundry, que probablemente ya tienes gestionada."
+    },
+    {
+     "t": "h2",
+     "x": "Qué preguntar a un proveedor fabless"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "¿El diseño es portable entre procesos, o está atado a una foundry concreta?",
+      "¿Qué recibo exactamente: RTL, un modelo, documentación, vectores de verificación?",
+      "¿Qué pasa con mi licencia si la empresa desaparece? ¿Hay depósito en garantía del código?",
+      "¿Qué parte del diseño puedo inspeccionar antes de comprometerme?"
+     ]
+    },
+    {
+     "t": "p",
+     "x": "La cuarta es la que más rápido separa a los proveedores. Un núcleo publicado bajo licencia abierta responde esa pregunta sin necesidad de un acuerdo de confidencialidad, y reduce de paso la exposición a las tres anteriores: si puedes leer el algoritmo, tu dependencia del proveedor es menor de lo que sería con una caja negra."
+    },
+    {
+     "t": "h2",
+     "x": "Por qué elegimos ser fabless"
+    },
+    {
+     "t": "p",
+     "x": "Para una empresa joven, la razón inmediata es de capital: una planta cuesta órdenes de magnitud más de lo que cuesta un equipo de diseño, y ese capital no se recupera si el producto no encuentra mercado."
+    },
+    {
+     "t": "p",
+     "x": "Pero hay una segunda razón, menos obvia. Sin planta que llenar, no existe la presión de vender volumen para amortizar capacidad ociosa. Podemos permitirnos decirle a un cliente que nuestro bloque no es adecuado para su caso —y a veces es la respuesta correcta."
+    }
+   ]
+  }
+ }
+]
